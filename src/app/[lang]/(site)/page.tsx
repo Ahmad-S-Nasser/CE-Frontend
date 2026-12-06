@@ -65,10 +65,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-5">
             {producers.filter((p) => p.logoUrl).slice(0, 5).map((p) => (
-              <li key={p.slug}>
-                <Link href={`/${lang}/producers/${p.slug}`} className="block overflow-hidden rounded-md border border-border shadow-card hover:border-brand-500">
+              <li key={p.slug} className="flex">
+                <Link href={`/${lang}/producers/${p.slug}`} className="flex size-full flex-col overflow-hidden rounded-md border border-border shadow-card hover:border-brand-500">
                   <div className="aspect-video"><Image unoptimized src={p.logoUrl!} alt={p.name} width={320} height={180} className="size-full object-cover" /></div>
-                  <div className="grid gap-1 p-3"><b>{p.name}</b><span className="text-sm text-brand-700">{x.producerPrices}</span></div>
+                  <div className="flex flex-1 flex-col gap-1 p-3"><b>{p.name}</b><span className="mt-auto text-sm text-brand-700">{x.producerPrices}</span></div>
                 </Link>
               </li>
             ))}
@@ -103,10 +103,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="mb-4 flex items-center justify-between"><h2 className="text-3xl font-bold">{x.news}</h2><Link href={`/${lang}/news`} className="text-brand-700 underline">{x.allNews}</Link></div>
             <ul className="grid gap-6 md:grid-cols-3">
               {news.map((n) => (
-                <li key={n.slug}>
-                  <Link href={`/${lang}/news/${n.slug}`} className="block overflow-hidden rounded-md border border-border shadow-card hover:border-brand-500">
+                <li key={n.slug} className="flex">
+                  <Link href={`/${lang}/news/${n.slug}`} className="flex size-full flex-col overflow-hidden rounded-md border border-border shadow-card hover:border-brand-500">
                     <div className="flex h-40 items-center justify-center bg-brand-100 text-sm text-ink-muted">{n.image ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={n.image} alt="" className="size-full object-cover" /> : n.category}</div>
-                    <div className="p-4"><span className="rounded-pill bg-brand-100 px-2 text-xs">{n.category}</span><h3 className="mt-2 text-lg font-semibold">{n.title}</h3><div className="num text-xs text-ink-muted">{n.publishedAt.slice(0, 10)}</div></div>
+                    <div className="flex-1 p-4"><span className="rounded-pill bg-brand-100 px-2 text-xs">{n.category}</span><h3 className="mt-2 text-lg font-semibold">{n.title}</h3><div className="num text-xs text-ink-muted">{n.publishedAt.slice(0, 10)}</div></div>
                   </Link>
                 </li>
               ))}

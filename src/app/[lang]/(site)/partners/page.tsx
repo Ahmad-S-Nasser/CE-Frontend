@@ -21,12 +21,12 @@ export default async function PartnersPage({ params }: PageProps<"/[lang]/partne
       <p className="mt-1 text-ink-muted">{x.partnersSub}</p>
       <ul className="mt-6 grid grid-cols-2 gap-5 md:grid-cols-4">
         {list.map((p) => (
-          <li key={p.slug} className="overflow-hidden rounded-md border border-border bg-surface shadow-card">
+          <li key={p.slug} className="flex flex-col overflow-hidden rounded-md border border-border bg-surface shadow-card">
             <div className="flex aspect-video items-center justify-center bg-brand-50">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {p.logo ? <img src={p.logo} alt={p.name} className="size-full object-cover" /> : null}
             </div>
-            <div className="p-3 font-semibold">{p.url ? <a href={p.url} rel="noopener noreferrer" target="_blank" className="text-brand-700 underline">{p.name}</a> : p.name}</div>
+            <div className="flex-1 p-3 font-semibold">{p.url ? <a href={p.url} rel="noopener noreferrer" target="_blank" className="text-brand-700 underline">{p.name}</a> : p.name}</div>
           </li>
         ))}
       </ul>
