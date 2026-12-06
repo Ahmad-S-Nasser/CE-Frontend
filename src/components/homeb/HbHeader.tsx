@@ -25,7 +25,7 @@ export default async function HbHeader({ lang }: { lang: Lang }) {
       </div>
       <nav aria-label="Main" className="border-b border-on-dark/20 bg-brand-900/55 shadow-pop backdrop-blur-[16px] backdrop-saturate-[1.3]">
         <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3 text-on-dark">
-          <Link href={`/${lang}`} aria-label={d.brand}><Image src="/assets/logos/cement-egypt-logo.png" alt={d.brand} width={42} height={42} className="h-[42px] w-auto brightness-0 invert" /></Link>
+          <Link href={`/${lang}`} aria-label={d.brand}><Image src="/assets/logos/cement-egypt-logo.png" alt={d.brand} width={60} height={60} className="h-[60px] w-auto brightness-0 invert" /></Link>
           <ul className="flex flex-1 flex-wrap gap-1">
             {d.nav.map(([slug, label], i) => (
               <li key={slug}>

@@ -40,9 +40,9 @@ export default function HeroB({ slides, board, lang, labels }: {
     >
       {slides.map((sl, k) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={k} src={sl.image} alt="" className={`absolute inset-0 size-full object-cover grayscale-[.9] contrast-[.85] brightness-[1.15] transition-opacity duration-[600ms] ${k === i ? "opacity-100" : "opacity-0"}`} />
+        <img key={k} src={sl.image} alt="" className={`absolute inset-0 size-full object-cover transition-opacity duration-[600ms] ${k === i ? "opacity-100" : "opacity-0"}`} />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-900/85 to-brand-900/95" />
+      <div className="absolute inset-0 bg-gradient-to-b from-brand-900/55 to-brand-900/70" />
 
       <div className="relative z-[2] grid justify-items-center gap-[22px] px-6 pt-[196px] pb-[120px] text-center">
         <span className="inline-block rounded-[3px] bg-accent px-3.5 py-1 text-[13px] leading-5 font-bold text-ink">{s.eyebrow}</span>

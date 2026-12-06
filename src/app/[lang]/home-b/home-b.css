@@ -22,3 +22,6 @@
 .hb-mq:hover .hb-mqt { animation-play-state: paused; }
 @keyframes hbmq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .hb-mqt { animation: none; } }
+
+/* company logos: grey at rest, full colour on hover/focus (explicit rule so it never depends on utility ordering) */
+.hb-mqt a:hover img, .hb-mqt a:focus-visible img { filter: none; opacity: 1; }

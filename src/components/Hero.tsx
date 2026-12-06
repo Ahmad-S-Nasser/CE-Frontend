@@ -38,9 +38,9 @@ export default function Hero({ slides, board, lang, updatedLabel, prev, next }: 
     >
       {slides.map((sl, k) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={k} src={sl.image} alt="" className={`absolute inset-0 h-full w-full object-cover grayscale-[.9] contrast-[.85] brightness-110 transition-opacity duration-500 ${k === i ? "opacity-100" : "opacity-0"}`} />
+        <img key={k} src={sl.image} alt="" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${k === i ? "opacity-100" : "opacity-0"}`} />
       ))}
-      <div className="absolute inset-0 bg-brand-900/90" />
+      <div className="absolute inset-0 bg-brand-900/55" />
       <div className="relative mx-auto w-full max-w-page px-6 pb-14 pt-6">
         <span className="rounded-pill bg-accent px-3 py-1 text-sm font-semibold text-ink">{s.eyebrow}</span>
         <h1 className="mt-4 max-w-3xl text-4xl font-bold">{s.title}</h1>

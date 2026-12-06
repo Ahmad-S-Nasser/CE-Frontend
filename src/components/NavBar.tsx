@@ -24,7 +24,7 @@ export default async function NavBar({ lang }: { lang: Lang }) {
       <nav aria-label="Main" className="bg-brand-100">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-6 py-3">
           <Link href={`/${lang}`} className="flex items-center gap-3 font-bold text-brand-900">
-            <Image src="/assets/logos/cement-egypt-logo.png" alt="" width={40} height={40} />
+            <Image src="/assets/logos/cement-egypt-logo.png" alt="" width={60} height={60} className="h-[60px] w-auto" />
             {d.brand}
           </Link>
           <ul className="flex flex-wrap items-center gap-1">
