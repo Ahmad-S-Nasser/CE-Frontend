@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Chevron from "./Chevron";
 import TrendChange from "./TrendChange";
 import type { Board } from "@/lib/api";
 
@@ -49,14 +50,14 @@ export default function Hero({ slides, board, lang, updatedLabel, prev, next }: 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {i === 0
             ? board.items.map((p) => (
-                <div key={p.slug} className="rounded-md bg-on-dark/10 p-4">
+                <div key={p.slug} className="rounded-md border border-on-dark/20 bg-brand-900/80 p-4 backdrop-blur-sm">
                   <div className="text-sm">{p.name}</div>
                   <div className="num text-3xl font-bold">{p.avg.toLocaleString("en-US")}</div>
                   <TrendChange value={p.change} onDark />
                 </div>
               ))
             : s.facts.map((f) => (
-                <div key={f.value} className="rounded-md bg-on-dark/10 p-4">
+                <div key={f.value} className="rounded-md border border-on-dark/20 bg-brand-900/80 p-4 backdrop-blur-sm">
                   <div className="text-xl font-bold">{f.value}</div>
                   <div className="text-sm">{f.label}</div>
                 </div>
@@ -66,8 +67,8 @@ export default function Hero({ slides, board, lang, updatedLabel, prev, next }: 
           <p className="mt-4 text-sm"><span className="rounded-pill bg-accent-tint px-3 py-1 text-ink">● {updatedLabel} <span className="num">{board.updated}</span></span></p>
         )}
       </div>
-      <button type="button" aria-label={prev} onClick={() => go(-1)} className="absolute start-6 top-[40%] size-11 rounded-pill bg-on-dark/90 text-2xl text-ink">{rtl ? "›" : "‹"}</button>
-      <button type="button" aria-label={next} onClick={() => go(1)} className="absolute end-6 top-[40%] size-11 rounded-pill bg-on-dark/90 text-2xl text-ink">{rtl ? "‹" : "›"}</button>
+      <button type="button" aria-label={prev} onClick={() => go(-1)} className="absolute start-6 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-pill bg-on-dark/90 text-ink hover:bg-on-dark"><Chevron dir="prev" /></button>
+      <button type="button" aria-label={next} onClick={() => go(1)} className="absolute end-6 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-pill bg-on-dark/90 text-ink hover:bg-on-dark"><Chevron dir="next" /></button>
       <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2">
         {slides.map((_, k) => (
           <button key={k} type="button" aria-label={`${k + 1}/${n}`} aria-current={k === i} onClick={() => setI(k)}

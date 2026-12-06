@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Chevron from "../Chevron";
 import { useEffect, useRef, useState } from "react";
 import TrendChange from "@/components/TrendChange";
 import type { Board } from "@/lib/api";
@@ -67,7 +68,7 @@ export default function HeroB({ slides, board, lang, labels }: {
         {i !== 0 && (
           <div className="mt-3 flex flex-wrap justify-center gap-4">
             {s.facts.map((f) => (
-              <div key={f.value} className="min-w-[168px] rounded-(--radius-btn) border border-(--line) bg-(--night)/55 px-6 py-3">
+              <div key={f.value} className="min-w-[168px] rounded-(--radius-btn) border border-on-dark/25 bg-(--night)/85 px-6 py-3 backdrop-blur-sm">
                 <b className="block text-xl leading-[30px]">{f.value}</b><span className="text-[13px] leading-5 text-brand-300">{f.label}</span>
               </div>
             ))}
@@ -75,8 +76,8 @@ export default function HeroB({ slides, board, lang, labels }: {
         )}
       </div>
 
-      <button type="button" aria-label={labels.prev} onClick={() => go(-1)} className="absolute start-6 top-1/2 z-[3] size-12 rounded-pill border border-on-dark/60 bg-(--night)/40 text-[26px] hover:bg-on-dark/20">{rtl ? "›" : "‹"}</button>
-      <button type="button" aria-label={labels.next} onClick={() => go(1)} className="absolute end-6 top-1/2 z-[3] size-12 rounded-pill border border-on-dark/60 bg-(--night)/40 text-[26px] hover:bg-on-dark/20">{rtl ? "‹" : "›"}</button>
+      <button type="button" aria-label={labels.prev} onClick={() => go(-1)} className="absolute start-6 top-1/2 z-[3] grid size-12 -translate-y-1/2 place-items-center rounded-pill border border-on-dark/60 bg-(--night)/70 hover:bg-(--night)/90"><Chevron dir="prev" className="size-6" /></button>
+      <button type="button" aria-label={labels.next} onClick={() => go(1)} className="absolute end-6 top-1/2 z-[3] grid size-12 -translate-y-1/2 place-items-center rounded-pill border border-on-dark/60 bg-(--night)/70 hover:bg-(--night)/90"><Chevron dir="next" className="size-6" /></button>
       <div className="absolute inset-x-0 bottom-7 z-[3] flex justify-center gap-2">
         {slides.map((_, k) => (
           <button key={k} type="button" aria-label={`${k + 1}/${n}`} aria-current={k === i ? "true" : undefined} onClick={() => setI(k)}
