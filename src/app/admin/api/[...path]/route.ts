@@ -18,6 +18,10 @@ async function forward(req: Request, ctx: RouteContext<"/admin/api/[...path]">) 
     method: req.method, body, cache: "no-store",
     headers: { authorization: `Bearer ${token}`, ...(body !== undefined ? { "content-type": multipart ? type : "application/json" } : {}) },
   });
-  return new Response(await r.text(), { status: r.status, headers: { "content-type": r.headers.get("content-type") ?? "application/json" } });
+  const ct = r.headers.get("content-type") ?? "application/json";
+  const headers: Record<string, string> = { "content-type": ct };
+  const cd = r.headers.get("content-disposition"); if (cd) headers["content-disposition"] = cd;
+  // report downloads are binary (xlsx/pdf): pass the bytes through untouched
+  return new Response(ct.startsWith("application/json") || ct.startsWith("text/") ? await r.text() : await r.arrayBuffer(), { status: r.status, headers });
 }
 export { forward as GET, forward as POST, forward as PUT, forward as DELETE };
