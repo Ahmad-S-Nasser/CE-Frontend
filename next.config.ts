@@ -4,6 +4,15 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Old domains -> canonical site. Path-level mapping from the old URLs is added once the old sitemap is available.
+  async redirects() {
+    return ["asmantmasr.com", "www.asmantmasr.com", "old.cementegypt.com"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://cementegypt.com/:path*",
+      permanent: true,
+    }));
+  },
   turbopack: {
     rules: {
       "*.css": {
