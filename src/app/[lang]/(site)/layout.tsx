@@ -1,6 +1,8 @@
 import { isLang } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 import NavBar from "@/components/NavBar";
+import HbHeader from "@/components/homeb/HbHeader";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 
 export default async function SiteLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -8,7 +10,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
   if (!isLang(lang)) notFound();
   return (
     <>
-      <NavBar lang={lang} />
+      <SiteHeader main={<NavBar lang={lang} />} inner={<HbHeader lang={lang} overlay={false} />} />
       <main>{children}</main>
       <Footer lang={lang} />
     </>
