@@ -33,6 +33,14 @@ const NAV: { title?: string; items: Item[] }[] = [
       { href: "/admin/pages", label: "الصفحات الثابتة", perm: "pages" },
     ],
   },
+  {
+    title: "عملاء الموقع",
+    items: [
+      { href: "/admin/members", label: "الأعضاء والاشتراكات", perm: "siteUsers" },
+      { href: "/admin/subscription-requests", label: "طلبات الاشتراك", perm: "subscriptionRequests" },
+      { href: "/admin/plans", label: "خطط الاشتراك", perm: "plans" },
+    ],
+  },
   { items: [{ href: "/admin/reports", label: "التقارير", perm: "reports" }] },
   {
     title: "المستخدمون والصلاحيات",

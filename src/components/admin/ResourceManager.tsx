@@ -4,7 +4,7 @@ import { useState } from "react";
 import { call, msg } from "./api";
 import Modal from "./Modal";
 
-export type FieldType = "text" | "textarea" | "pair" | "pairArea" | "select" | "bool" | "image" | "datetime" | "url";
+export type FieldType = "number" | "text" | "textarea" | "pair" | "pairArea" | "select" | "bool" | "image" | "datetime" | "url";
 export type Field = { name: string; label: string; type: FieldType; required?: boolean; options?: { value: string; label: string }[]; help?: string; ltr?: boolean };
 export type Column = { label: string; path: string; type?: "text" | "bool" | "date" | "image" | "map"; map?: Record<string, string>; strong?: boolean };
 type Doc = Record<string, unknown>;
@@ -59,6 +59,7 @@ function Input({ f, doc, set }: { f: Field; doc: Doc; set: (path: string, v: unk
   }
   if (f.type === "select") return <label className="grid gap-1 text-sm font-semibold">{f.label}{req}<select className={input} value={s(v)} onChange={(e) => set(f.name, e.target.value)}><option value="" />{f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>;
   if (f.type === "datetime") return <label className="grid gap-1 text-sm font-semibold">{f.label}{req}<input type="datetime-local" className={input} value={s(v).slice(0, 16)} onChange={(e) => set(f.name, e.target.value ? new Date(e.target.value).toISOString() : "")} /></label>;
+  if (f.type === "number") return <label className="grid gap-1 text-sm font-semibold">{f.label}{req}<input inputMode="decimal" dir="ltr" className={input} value={v === null || v === undefined ? "" : String(v)} onChange={(e) => set(f.name, e.target.value.trim() === "" ? null : Number.isNaN(Number(e.target.value)) ? v : Number(e.target.value))} /></label>;
   if (f.type === "textarea") return <label className="grid gap-1 text-sm font-semibold">{f.label}{req}<textarea rows={4} className={input} value={s(v)} onChange={(e) => set(f.name, e.target.value)} /></label>;
   return <label className="grid gap-1 text-sm font-semibold">{f.label}{req}<input className={input} dir={f.type === "url" || f.ltr ? "ltr" : undefined} value={s(v)} onChange={(e) => set(f.name, e.target.value)} />{f.help && <span className="text-xs font-normal text-ink-muted">{f.help}</span>}</label>;
 }

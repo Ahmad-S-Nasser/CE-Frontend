@@ -27,7 +27,7 @@ export default async function PlansPage({ params }: PageProps<"/[lang]/plans">) 
             <p className="mt-1 text-ink-muted"><span className="num">{p.days}</span> {x.days}</p>
             <p className="mt-3 text-xl font-bold">{p.price === null ? x.priceTbd : <><span className="num">{p.price.toLocaleString("en-US")}</span> {t[lang].unit.split(" / ")[0]}</>}</p>
             <ul className="my-4 grid flex-1 gap-1 text-sm">{x.features.map((f) => <li key={f}>✓ {f}</li>)}</ul>
-            <Link href={`/${lang}/quote`} className="inline-flex min-h-11 items-center justify-center rounded-md bg-cta font-semibold text-ink hover:bg-cta-hover">{x.requestPlan}</Link>
+            <Link href={`/${lang}/subscribe`} className="inline-flex min-h-11 items-center justify-center rounded-md bg-cta font-semibold text-ink hover:bg-cta-hover">{x.requestPlan}</Link>
           </li>
         ))}
       </ul>

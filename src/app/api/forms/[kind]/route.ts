@@ -7,6 +7,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/forms/[kind]">)
   const k = decodeURIComponent(kind);
   let path: string;
   if (k === "quote") path = "/api/public/quote";
+  else if (k === "subscription") path = "/api/public/subscription-requests";
   else if (k === "newsletter") path = "/api/public/newsletter";
   else if (/^apply:[a-z0-9-]+$/.test(k)) path = `/api/public/jobs/${k.slice(6)}/apply`;
   else return Response.json({ error: "unknown" }, { status: 404 });
