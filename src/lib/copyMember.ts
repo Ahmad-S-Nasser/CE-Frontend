@@ -1,7 +1,7 @@
 import type { Lang } from "./i18n";
 
 const ar = {
-  area: "حسابي", overview: "نظرة عامة", compare: "المقارنة", alerts: "التنبيهات", reports: "التقارير", subscription: "الاشتراك وإعدادات الحساب", logout: "تسجيل الخروج",
+  area: "حسابي", overview: "نظرة عامة", compare: "المقارنة", analytics: "التحليلات", alerts: "التنبيهات", reports: "التقارير", subscription: "الاشتراك وإعدادات الحساب", logout: "تسجيل الخروج",
   loginTitle: "تسجيل الدخول", invalid: "البريد الإلكتروني أو كلمة المرور غير صحيحة", tooMany: "محاولات كثيرة. حاول بعد قليل.", unavailable: "الخدمة غير متاحة الآن. حاول لاحقًا.",
   noAccountTitle: "حساب جديد", noAccountText: "أنشئ حسابًا مجانيًا. تفعيل الاشتراك المدفوع يتم من خلال فريقنا بعد التواصل والدفع.", requestSub: "اطلب الاشتراك", createAccount: "إنشاء حساب", registerTitle: "إنشاء حساب مجاني", haveAccount: "لديك حساب؟ سجّل الدخول", emailTaken: "هذا البريد مسجّل بالفعل", regTooMany: "محاولات كثيرة. حاول لاحقًا.", pwHint: "كلمة المرور (10 أحرف على الأقل)", regNote: "الحساب المجاني يتيح لك الدخول وطلب الاشتراك. التاريخ والمقارنة والتصدير والتنبيهات والتقارير تحتاج اشتراكًا نشطًا.",
   forgotText: "نسيت كلمة المرور؟ تواصل معنا ليعيد الفريق ضبطها لك.",
@@ -24,7 +24,7 @@ const ar = {
   error: "تعذّر تنفيذ الطلب",
 };
 const en: typeof ar = {
-  area: "My account", overview: "Overview", compare: "Compare", alerts: "Alerts", reports: "Reports", subscription: "Subscription & account", logout: "Sign out",
+  area: "My account", overview: "Overview", compare: "Compare", analytics: "Analytics", alerts: "Alerts", reports: "Reports", subscription: "Subscription & account", logout: "Sign out",
   loginTitle: "Sign in", invalid: "Wrong email or password", tooMany: "Too many attempts. Try again shortly.", unavailable: "Service unavailable. Try again later.",
   noAccountTitle: "New account", noAccountText: "Create a free account. Paid subscriptions are activated by our team after contact and payment.", requestSub: "Request a subscription", createAccount: "Create account", registerTitle: "Create a free account", haveAccount: "Already have an account? Sign in", emailTaken: "This email is already registered", regTooMany: "Too many attempts. Try again later.", pwHint: "Password (at least 10 characters)", regNote: "A free account lets you sign in and request a subscription. History, comparison, export, alerts and reports need an active subscription.",
   forgotText: "Forgot your password? Contact us and the team will reset it for you.",
