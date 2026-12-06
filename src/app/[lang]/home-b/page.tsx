@@ -16,7 +16,7 @@ import "./home-b.css";
 // Candidate design (owner decides between the main home and Home B): not indexed, canonical points at the main home.
 export async function generateMetadata({ params }: PageProps<"/[lang]/home-b">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Home (B)" : "الرئيسية (B)", robots: { index: false, follow: true }, alternates: { canonical: `/${lang}` } };
+  return { alternates: { canonical: `/${lang}`, languages: { ar: "/ar", en: "/en" } } };
 }
 
 const STORE = [

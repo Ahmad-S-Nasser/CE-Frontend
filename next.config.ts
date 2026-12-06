@@ -15,7 +15,12 @@ const nextConfig: NextConfig = {
   },
   // Admin-uploaded images live on the API; the site serves them from its own origin.
   async rewrites() {
-    return [{ source: "/uploads/:file", destination: `${process.env.CE_API_URL ?? "http://localhost:6016"}/uploads/:file` }];
+    return {
+      // Home B is the home page: /ar and /en render it while the URL stays clean (the old Main home stays in the code, reachable by removing this rule).
+      beforeFiles: [{ source: "/:lang(ar|en)", destination: "/:lang/home-b" }],
+      afterFiles: [{ source: "/uploads/:file", destination: `${process.env.CE_API_URL ?? "http://localhost:6016"}/uploads/:file` }],
+      fallback: [],
+    };
   },
   turbopack: {
     rules: {
