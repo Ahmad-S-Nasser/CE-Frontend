@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getNews, getNewsCategories } from "@/lib/api";
+import NewsCard from "@/components/NewsCard";
 import { c } from "@/lib/copy";
+import { b } from "@/lib/copyB";
 import { isLang, t } from "@/lib/i18n";
 
 export const instant = false; // category filter via searchParams
@@ -30,14 +32,7 @@ export default async function NewsPage({ params, searchParams }: PageProps<"/[la
         })}
       </nav>
       <ul className="grid gap-6 md:grid-cols-3">
-        {items.map((n) => (
-          <li key={n.slug} className="flex">
-            <Link href={`/${lang}/news/${n.slug}`} className="flex size-full flex-col overflow-hidden rounded-md border border-border shadow-card hover:border-brand-500">
-              <div className="flex h-40 items-center justify-center bg-brand-100 text-sm text-ink-muted">{n.image ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={n.image} alt="" className="size-full object-cover" /> : n.category}</div>
-              <div className="flex-1 p-4"><span className="rounded-pill bg-brand-100 px-2 text-xs">{n.category}</span><h2 className="mt-2 text-lg font-semibold">{n.title}</h2><div className="num text-xs text-ink-muted">{n.publishedAt.slice(0, 10)}</div></div>
-            </Link>
-          </li>
-        ))}
+        {items.map((n, k) => <li key={n.slug}><NewsCard n={n} lang={lang} readMore={b[lang].readMore} index={k} /></li>)}
       </ul>
     </div>
   );

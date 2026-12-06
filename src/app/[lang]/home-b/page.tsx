@@ -7,6 +7,7 @@ import HeroB, { type SlideB } from "@/components/homeb/HeroB";
 import NewsletterForm from "@/components/homeb/NewsletterForm";
 import PriceBoard from "@/components/homeb/PriceBoard";
 import Footer from "@/components/Footer";
+import NewsCard from "@/components/NewsCard";
 import Sponsored from "@/components/Sponsored";
 import { getAds, getBoard, getNews, getPrices, getProducers, getProducts, getSlides } from "@/lib/api";
 import { b } from "@/lib/copyB";
@@ -101,15 +102,7 @@ export default async function HomeB({ params }: PageProps<"/[lang]/home-b">) {
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><H2 parts={x.newsTitle as unknown as [string, string]} /><Link href={`/${lang}/news`} className={outlineLink}>{x.allNews}</Link></div>
           <ul className="grid gap-6 md:grid-cols-3">
             {news.map((n, k) => (
-              <li key={n.slug}><article className="grid h-full content-start overflow-hidden rounded-md bg-brand-900 text-on-dark shadow-card">
-                <div className="h-[170px] overflow-hidden">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={n.image ?? `/assets/hero/hero-${k + 1}.jpg`} alt="" className="size-full object-cover grayscale-[.35]" /></div>
-                <div className="grid justify-items-start gap-2 px-5 pt-4 pb-5">
-                  <span className="inline-block rounded-pill bg-accent px-2.5 py-0.5 text-xs leading-5 font-bold text-ink">{n.category}</span>
-                  <h3 className="text-lg leading-7 font-bold">{n.title}</h3>
-                  <span className="num text-xs leading-5 text-brand-300">{n.publishedAt.slice(0, 10)}</span>
-                  <Link href={`/${lang}/news/${n.slug}`} className="text-sm font-bold text-accent hover:underline">{x.readMore}</Link>
-                </div>
-              </article></li>))}
+              <li key={n.slug}><NewsCard n={n} lang={lang} readMore={x.readMore} index={k} /></li>))}
           </ul>
         </div></section>
       )}
