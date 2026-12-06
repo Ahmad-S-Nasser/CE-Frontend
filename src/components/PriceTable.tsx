@@ -32,6 +32,7 @@ export default function PriceTable({ rows, lang }: { rows: PriceRow[]; lang: Lan
                 <td className="p-3 text-end">{fmt(r.min, d.na)}</td>
                 <td className="p-3 text-end">{fmt(r.max, d.na)}</td>
                 <td className="p-3 text-end font-semibold">{fmt(r.avg, d.na)}</td>
+                <td className="p-3 text-end">{fmt(r.prev, d.na)}</td>
                 <td className="p-3 text-end"><TrendChange value={change} /></td>
                 <td className="p-3 text-end">{fmt(spread, d.na)}</td>
                 <td className="whitespace-nowrap p-3">

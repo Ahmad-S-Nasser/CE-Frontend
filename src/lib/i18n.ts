@@ -1,4 +1,4 @@
-﻿export const locales = ["ar", "en"] as const;
+export const locales = ["ar", "en"] as const;
 export type Lang = (typeof locales)[number];
 export const isLang = (v: string): v is Lang => (locales as readonly string[]).includes(v);
 export const dir = (l: Lang) => (l === "ar" ? "rtl" : "ltr");
@@ -17,7 +17,7 @@ export const t = {
     updated: "آخر تحديث",
     notToday: "لم يُحدَّث اليوم",
     na: "غير متاح",
-    cols: ["الشركة", "المنتج", "المحافظة", "الأدنى", "الأعلى", "المتوسط اليوم", "التغيّر", "الفرق"],
+    cols: ["الشركة", "المنتج", "المحافظة", "الأدنى", "الأعلى", "متوسط اليوم", "متوسط الأمس", "التغيّر", "الفرق"],
     unit: "جنيه / طن",
     allProducts: "كل المنتجات",
     todayByGov: "أسعار اليوم حسب المحافظة",
@@ -52,7 +52,7 @@ export const t = {
     updated: "Last updated",
     notToday: "Not updated today",
     na: "N/A",
-    cols: ["Company", "Product", "Governorate", "Lowest", "Highest", "Average today", "Change", "Spread"],
+    cols: ["Company", "Product", "Governorate", "Lowest", "Highest", "Average today", "Average yesterday", "Change", "Spread"],
     unit: "EGP / ton",
     allProducts: "All products",
     todayByGov: "Today's prices by governorate",

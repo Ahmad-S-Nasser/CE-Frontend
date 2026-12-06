@@ -1,0 +1,24 @@
+/* Home B (candidate home, style preferred by the owner's CEO).
+   Page-scoped token overrides from export/homeb/css/home-b.css. If Home B is adopted, move these into
+   design/tokens.json and the Tailwind theme (CLAUDE.md "Update 2026-12-02"). Utilities read var(--color-accent) etc.,
+   so overriding the variables on .hb restyles every amber element on this page only. */
+.hb {
+  --color-accent: #ffcb57;
+  --color-accent-hover: #ffbd33;
+  --night: #102a40;
+  --line: rgb(166 199 224 / 0.35);
+  --radius-btn: 4px;
+}
+
+/* Marquees are CSS-only: the track holds the items twice and slides 0 -> -50%. Pauses on hover; off with reduced motion. */
+.hb-mq {
+  overflow: hidden;
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.hb-mqt { display: flex; width: max-content; animation: hbmq 70s linear infinite; }
+.hb-mqt.rev { animation-direction: reverse; animation-duration: 80s; }
+.hb-mq:hover .hb-mqt { animation-play-state: paused; }
+@keyframes hbmq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hb-mqt { animation: none; } }

@@ -7,6 +7,7 @@ import Sponsored from "@/components/Sponsored";
 import { getAds, getBoard, getNews, getPrices, getProducers, getSlides } from "@/lib/api";
 import { c } from "@/lib/copy";
 import { isLang, t } from "@/lib/i18n";
+import { plainTitle } from "@/lib/richTitle";
 
 const STORE = [
   ["b1", "أسمنت بوزلاني مقاوم", "Pozzolanic resistant cement"],
@@ -24,7 +25,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   ]);
 
   // Slides (image, eyebrow, headline, text, button) are edited from the admin. Slide 1 always shows the live price board.
-  const slides: Slide[] = apiSlides.map((s) => ({ eyebrow: s.eyebrow, title: s.title, text: s.text, cta: s.cta, href: `/${lang}${s.href}`, facts: s.facts, image: s.image }));
+  const slides: Slide[] = apiSlides.map((s) => ({ eyebrow: s.eyebrow, title: plainTitle(s.title), text: s.text, cta: s.cta, href: `/${lang}${s.href}`, facts: s.facts, image: s.image }));
 
   return (
     <>
