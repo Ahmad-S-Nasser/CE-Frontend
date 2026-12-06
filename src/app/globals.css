@@ -19,10 +19,10 @@
   --color-border: #c9d8e4;
   --color-border-strong: #6f8aa1;
   --color-focus: var(--brand-700);
-  --color-trend-up: #9a4210;
-  --color-trend-up-tint: #fbe9dd;
-  --color-trend-down: #17606f;
-  --color-trend-down-tint: #ddf1f5;
+  --color-trend-up: #1e6b3a;
+  --color-trend-up-tint: #e3f4e9;
+  --color-trend-down: #b42318;
+  --color-trend-down-tint: #fbe4e1;
   --color-success: #1e6b3a;
   --color-success-tint: #e3f4e9;
   --color-warning: #8a5a00;

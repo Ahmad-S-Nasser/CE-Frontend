@@ -1,6 +1,6 @@
 export type Series = { label: string; points: { date: string; value: number }[] };
 const STYLE = [
-  { cls: "text-brand-700", dash: undefined }, { cls: "text-trend-up", dash: "6 4" }, { cls: "text-success", dash: "2 3" }, { cls: "text-ink-muted", dash: "10 4 2 4" },
+  { cls: "text-brand-700", dash: undefined }, { cls: "text-warning", dash: "6 4" }, { cls: "text-brand-500", dash: "2 3" }, { cls: "text-ink-muted", dash: "10 4 2 4" },
 ];
 
 /** Dependency-free SVG line chart. Series are distinguished by colour AND dash pattern; the data is also available as a table. Numbers stay LTR. */
