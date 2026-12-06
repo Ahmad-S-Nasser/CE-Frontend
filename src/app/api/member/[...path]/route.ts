@@ -12,7 +12,8 @@ async function forward(req: Request, ctx: RouteContext<"/api/member/[...path]">)
   if (joined === "logout" && req.method === "POST") { jar.delete({ name: MEMBER_COOKIE, path: "/" }); return Response.json({ ok: true }); }
 
   const token = jar.get(MEMBER_COOKIE)?.value;
-  if (joined !== "login" && !token) return Response.json({ error: "unauthorized" }, { status: 401 });
+  const entry = joined === "login" || joined === "register";
+  if (!entry && !token) return Response.json({ error: "unauthorized" }, { status: 401 });
   const body = req.method === "GET" || req.method === "DELETE" ? undefined : await req.text();
   if (body && body.length > 20_000) return Response.json({ error: "too large" }, { status: 413 });
   const url = new URL(req.url);
@@ -24,9 +25,9 @@ async function forward(req: Request, ctx: RouteContext<"/api/member/[...path]">)
     });
   } catch { return Response.json({ error: "unavailable" }, { status: 502 }); }
 
-  if (joined === "login") {
+  if (entry) {
     const j = (await r.json().catch(() => ({}))) as { token?: string; error?: string };
-    if (!r.ok || !j.token) return Response.json({ error: j.error ?? "invalid_credentials" }, { status: r.status === 429 ? 429 : 401 });
+    if (!r.ok || !j.token) return Response.json({ error: j.error ?? "invalid_credentials" }, { status: r.status === 429 ? 429 : r.status === 400 ? 400 : 401 });
     jar.set(MEMBER_COOKIE, j.token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 7 * 24 * 3600 });
     return Response.json({ ok: true });
   }

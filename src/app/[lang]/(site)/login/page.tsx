@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/login">): 
   return { title: c[l].login, robots: { index: false } };
 }
 
-// Members are created by an admin (payment is offline), so there is no self-registration here.
+// Anyone can sign up for a free account; the paid subscription is activated by an admin after offline payment.
 export default async function LoginPage({ params }: PageProps<"/[lang]/login">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
@@ -26,7 +26,7 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
       <section className="rounded-md border border-border bg-brand-50 p-6">
         <h2 className="text-2xl font-bold">{x.noAccountTitle}</h2>
         <p className="mt-2">{x.noAccountText}</p>
-        <Link href={`/${lang}/subscribe`} className="mt-4 inline-flex min-h-11 items-center rounded-md bg-cta px-5 font-semibold text-ink hover:bg-cta-hover">{x.requestSub}</Link>
+        <div className="mt-4 flex flex-wrap gap-3"><Link href={`/${lang}/register`} className="inline-flex min-h-11 items-center rounded-md bg-cta px-5 font-semibold text-ink hover:bg-cta-hover">{x.createAccount}</Link><Link href={`/${lang}/subscribe`} className="inline-flex min-h-11 items-center rounded-md bg-brand-100 px-5 font-semibold hover:bg-brand-300">{x.requestSub}</Link></div>
       </section>
     </div>
   );
