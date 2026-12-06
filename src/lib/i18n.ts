@@ -6,6 +6,7 @@ export const dir = (l: Lang) => (l === "ar" ? "rtl" : "ltr");
 export const t = {
   ar: {
     brand: "Cement Egypt",
+    store: "المتجر",
     nav: [
       ["", "الصفحة الرئيسية"],
       ["prices", "الأسعار"],
@@ -41,6 +42,7 @@ export const t = {
   },
   en: {
     brand: "Cement Egypt",
+    store: "Store",
     nav: [
       ["", "Home"],
       ["prices", "Prices"],

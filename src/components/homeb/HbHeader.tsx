@@ -29,7 +29,7 @@ export default async function HbHeader({ lang, overlay = true }: { lang: Lang; o
       <nav aria-label="Main" className={`border-b border-on-dark/20 shadow-pop ${overlay ? "bg-brand-900/55 backdrop-blur-[16px] backdrop-saturate-[1.3]" : "bg-(--night)"}`}>
         <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3 text-on-dark">
           <Link href={`/${lang}`} aria-label={d.brand}><Image src="/assets/logos/cement-egypt-logo.png" alt={d.brand} width={60} height={60} className="h-[60px] w-auto brightness-0 invert" /></Link>
-          <NavLinks lang={lang} items={d.nav} />
+          <NavLinks lang={lang} items={d.nav} store={d.store} />
           <div className="flex items-center gap-2.5">
             <LangSwitch other={other} label={d.lang} />
             <a href="https://wa.me/201110007733" rel="noopener noreferrer" target="_blank" className="inline-flex min-h-9 items-center rounded-(--radius-btn) bg-cta px-4 text-sm font-semibold text-ink hover:bg-cta-hover">{x.whatsapp}</a>

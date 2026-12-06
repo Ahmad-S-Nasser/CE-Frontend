@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /** Main navigation items with the current page marked (aria-current + accent underline). Home B counts as "home". */
-export default function NavLinks({ lang, items }: { lang: string; items: readonly (readonly [string, string])[] }) {
+export default function NavLinks({ lang, items, store }: { lang: string; items: readonly (readonly [string, string])[]; store?: string }) {
   const path = (usePathname() ?? "").replace(/\/$/, "");
   return (
     <ul className="flex flex-1 flex-wrap gap-1">
@@ -16,6 +16,7 @@ export default function NavLinks({ lang, items }: { lang: string; items: readonl
           </li>
         );
       })}
+      {store && <li className="ms-2 flex items-center"><Link href={`/${lang}#store`} className="inline-flex min-h-9 items-center rounded-(--radius-btn) bg-accent px-4 text-sm font-bold text-ink hover:bg-accent-hover">{store}</Link></li>}
     </ul>
   );
 }

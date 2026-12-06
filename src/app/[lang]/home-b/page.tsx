@@ -128,7 +128,7 @@ export default async function HomeB({ params }: PageProps<"/[lang]/home-b">) {
         </section>
       )}
 
-      <section className="py-[72px]"><div className="mx-auto max-w-page px-6">
+      <section id="store" className="scroll-mt-40 py-[72px]"><div className="mx-auto max-w-page px-6">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div><H2 parts={[x.store]} /><p className="mt-1 text-ink-muted">{x.storeSub}</p></div>
           <span className="rounded-pill bg-brand-100 px-3 py-1 text-sm text-brand-900">{x.soon}</span>

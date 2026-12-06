@@ -76,7 +76,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="bg-surface-tint py-12">
+      <section id="store" className="scroll-mt-32 bg-surface-tint py-12">
         <div className="mx-auto max-w-page px-6">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-3xl font-bold">{d.storeTitle}</h2>

@@ -35,6 +35,7 @@ export default async function NavBar({ lang }: { lang: Lang }) {
                 </Link>
               </li>
             ))}
+            <li className="ms-2"><Link href={`/${lang}#store`} className="inline-flex min-h-11 items-center rounded-pill bg-accent px-5 font-bold text-ink hover:bg-accent-hover">{d.store}</Link></li>
           </ul>
           <Link href={`/${other}`} hrefLang={other} className="inline-flex min-h-11 items-center rounded-pill border-2 border-border-strong px-4 text-sm">
             {d.lang}
