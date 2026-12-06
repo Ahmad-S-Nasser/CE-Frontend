@@ -48,6 +48,19 @@ export default async function ReportsPage() {
           <F label="المنتج"><select name="product" className={sel}>{products}</select></F>
           <F label="الشهر"><select name="month" className={sel}><option value="">كل الأشهر</option>{MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}</select></F>
         </Card>
+        <Card title="أكبر التغيرات السعرية — Excel" action="/admin/api/reports/movers.xlsx" button="توليد وتحميل ملف Excel">
+          <div className="grid grid-cols-2 gap-3"><F label="من"><input type="date" name="from" max={today} required className={sel} /></F><F label="إلى"><input type="date" name="to" max={today} defaultValue={today} required className={sel} /></F></div>
+          <F label="المنتج"><select name="product" className={sel}>{products}</select></F>
+          <F label="المحافظة"><select name="governorate" className={sel}>{govs}</select></F>
+        </Card>
+        <Card title="مقارنة الشركات والمحافظات — Excel" action="/admin/api/reports/comparison.xlsx" button="توليد وتحميل ملف Excel">
+          <div className="grid grid-cols-2 gap-3"><F label="من"><input type="date" name="from" max={today} required className={sel} /></F><F label="إلى"><input type="date" name="to" max={today} defaultValue={today} required className={sel} /></F></div>
+          <F label="المنتج"><select name="product" className={sel}>{products}</select></F>
+        </Card>
+        <Card title="تغطية البيانات والأسماء بلا تحديث — Excel" action="/admin/api/reports/coverage.xlsx" button="توليد وتحميل ملف Excel">
+          <div className="grid grid-cols-2 gap-3"><F label="من"><input type="date" name="from" max={today} required className={sel} /></F><F label="إلى"><input type="date" name="to" max={today} defaultValue={today} required className={sel} /></F></div>
+          <p className="text-xs text-ink-muted">ورقة بعدد الأسعار في كل يوم (الأيام الفارغة بلون أحمر) وورقة بالأسماء التجارية الفعّالة مرتبة حسب أقدم آخر سعر.</p>
+        </Card>
       </div>
     </div>
   );
