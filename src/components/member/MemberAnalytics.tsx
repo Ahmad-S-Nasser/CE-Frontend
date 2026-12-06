@@ -36,7 +36,7 @@ const T = {
 
 const sel = "min-h-11 rounded-sm border-2 border-border-strong bg-surface px-2 text-sm";
 const sign = (n: number) => (n > 0 ? "+" : "") + n.toLocaleString("en-US");
-const tone = (n: number) => (n > 0 ? "text-trend-up" : n < 0 ? "text-trend-down" : "text-ink-muted");
+const tone = (n: number) => (n > 0 ? "text-success" : n < 0 ? "text-danger" : "text-ink-muted"); // green = up, red = down
 const Card = ({ title, value, sub }: { title: string; value: React.ReactNode; sub?: React.ReactNode }) => <div className="rounded-md bg-surface p-4 shadow-card"><p className="text-sm text-ink-muted">{title}</p><p className="mt-1 text-2xl font-bold num">{value}</p>{sub && <p className="text-xs text-ink-muted">{sub}</p>}</div>;
 const Sec = ({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) => <section className="grid gap-3 rounded-md bg-surface p-5 shadow-card"><div><h2 className="text-xl font-bold">{title}</h2>{note && <p className="text-sm text-ink-muted">{note}</p>}</div>{children}</section>;
 
