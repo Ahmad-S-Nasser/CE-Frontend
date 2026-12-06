@@ -46,7 +46,7 @@ export default function LookupManager({ route, noun, items, governorates, canMan
               {governorates && <td className="p-3">{gname(i.governorateId)}</td>}{extraHeader && <td className="num p-3">{i.extra}</td>}
               <td className="p-3"><span className={`rounded-pill px-2 py-0.5 text-xs ${i.active ? "bg-success-tint text-success" : "bg-neutral-100 text-ink-muted"}`}>{i.active ? "نشط" : "متوقف"}</span></td>
               <td className="flex gap-2 p-3">
-                {canManage && route !== "products" && <button onClick={() => open(i)} aria-label="تعديل" className="rounded-sm px-2 py-1 hover:bg-neutral-100">✎</button>}
+                {canManage && <button onClick={() => open(i)} aria-label="تعديل" className="rounded-sm px-2 py-1 hover:bg-neutral-100">✎</button>}
                 {canStop && (i.active ? <button onClick={() => { setStopping(i); setErr(""); setReason(""); }} className="rounded-sm border border-border-strong px-3 py-1 hover:bg-neutral-100">إيقاف</button> : <button onClick={() => reactivate(i)} className="rounded-sm bg-success-tint px-3 py-1 text-success">إعادة تفعيل</button>)}
               </td>
             </tr>))}
