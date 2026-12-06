@@ -15,7 +15,7 @@ export default async function PricesAdmin({ searchParams }: PageProps<"/admin/pr
   const [me, lookups, data] = await Promise.all([adminGet<Me>("/me"), adminGet<Lookups>("/lookups"), adminGet<Res>(`/prices?${qs}`)]);
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
   const pages = Math.max(1, Math.ceil(data.total / data.pageSize));
-  const sel = "min-h-11 rounded-sm border-2 border-border-strong bg-surface px-2 text-sm";
+  const sel = "box-border min-h-11 w-full min-w-0 truncate rounded-sm border-2 border-border-strong bg-surface px-2 text-sm";
   const link = (p: number) => `/admin/prices?${new URLSearchParams({ ...Object.fromEntries(qs), page: String(p) })}`;
 
   return (
@@ -28,14 +28,14 @@ export default async function PricesAdmin({ searchParams }: PageProps<"/admin/pr
         </div>
       </div>
 
-      <form className="grid grid-cols-2 gap-3 rounded-md bg-surface p-4 shadow-card md:grid-cols-4 lg:grid-cols-7">
-        <label className="grid gap-1 text-xs">المنتج<select name="product" defaultValue={s("product")} className={sel}><option value="">الكل</option>{lookups.products.map((p) => <option key={p.id} value={p.id}>{p.name.ar}{p.active ? "" : " (متوقف)"}</option>)}</select></label>
-        <label className="grid gap-1 text-xs">الشركة<select name="producer" defaultValue={s("producer")} className={sel}><option value="">الكل</option>{lookups.producers.map((p) => <option key={p.id} value={p.id}>{p.name.ar}</option>)}</select></label>
-        <label className="grid gap-1 text-xs">المدينة<select name="governorate" defaultValue={s("governorate")} className={sel}><option value="">الكل</option>{lookups.governorates.map((p) => <option key={p.id} value={p.id}>{p.name.ar}</option>)}</select></label>
-        <label className="grid gap-1 text-xs">المنطقة الإدارية (اختياري)<select name="area" defaultValue={s("area")} className={sel}><option value="">كل المناطق</option><option value="none">كل المدينة (بدون منطقة)</option>{lookups.areas.map((p) => <option key={p.id} value={p.id}>{p.name.ar}</option>)}</select></label>
-        <label className="grid gap-1 text-xs">الحالة<select name="status" defaultValue={s("status")} className={sel}><option value="">الكل</option><option value="active">نشط</option><option value="stopped">متوقف</option></select></label>
-        <label className="grid gap-1 text-xs">بحث<input name="q" defaultValue={s("q")} placeholder="بحث..." className={sel} /></label>
-        <button className="self-end rounded-md bg-brand-700 px-4 py-2 font-semibold text-on-dark">تصفية</button>
+      <form className="grid grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))] items-end gap-x-4 gap-y-3 rounded-md bg-surface p-4 shadow-card">
+        <label className="grid min-w-0 gap-1 text-sm font-semibold">المنتج<select name="product" defaultValue={s("product")} className={sel}><option value="">الكل</option>{lookups.products.map((p) => <option key={p.id} value={p.id}>{p.name.ar}{p.active ? "" : " (متوقف)"}</option>)}</select></label>
+        <label className="grid min-w-0 gap-1 text-sm font-semibold">الشركة<select name="producer" defaultValue={s("producer")} className={sel}><option value="">الكل</option>{lookups.producers.map((p) => <option key={p.id} value={p.id}>{p.name.ar}</option>)}</select></label>
+        <label className="grid min-w-0 gap-1 text-sm font-semibold">المدينة<select name="governorate" defaultValue={s("governorate")} className={sel}><option value="">الكل</option>{lookups.governorates.map((p) => <option key={p.id} value={p.id}>{p.name.ar}</option>)}</select></label>
+        <label className="grid min-w-0 gap-1 text-sm font-semibold">المنطقة الإدارية<select name="area" defaultValue={s("area")} className={sel}><option value="">كل المناطق</option><option value="none">كل المدينة (بدون منطقة)</option>{lookups.areas.map((p) => <option key={p.id} value={p.id}>{p.name.ar}</option>)}</select></label>
+        <label className="grid min-w-0 gap-1 text-sm font-semibold">الحالة<select name="status" defaultValue={s("status")} className={sel}><option value="">الكل</option><option value="active">نشط</option><option value="stopped">متوقف</option></select></label>
+        <label className="grid min-w-0 gap-1 text-sm font-semibold">بحث<input name="q" defaultValue={s("q")} placeholder="بحث..." className={sel} /></label>
+        <button className="box-border min-h-11 w-full rounded-md bg-brand-700 px-4 font-semibold text-on-dark hover:bg-brand-900">تصفية</button>
       </form>
 
       <div className="overflow-x-auto rounded-md bg-surface shadow-card">
