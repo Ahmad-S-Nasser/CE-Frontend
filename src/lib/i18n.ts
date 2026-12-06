@@ -15,6 +15,8 @@ export const t = {
       ["partners", "شركاء الصناعة"],
       ["jobs", "وظائف"],
     ] as [string, string][],
+    /** "About" menu in the nav bar: the CMS-managed static pages. */
+    about: { label: "أسمنت مصر", items: [["about", "عن أسمنت مصر"], ["vision", "رؤيتنا"], ["disclaimer", "إخلاء المسؤولية"]] as [string, string][] },
     updated: "آخر تحديث",
     notToday: "لم يُحدَّث اليوم",
     na: "غير متاح",
@@ -51,6 +53,7 @@ export const t = {
       ["partners", "Industry partners"],
       ["jobs", "Jobs"],
     ] as [string, string][],
+    about: { label: "Cement Egypt", items: [["about", "About Cement Egypt"], ["vision", "Our vision"], ["disclaimer", "Disclaimer"]] as [string, string][] },
     updated: "Last updated",
     notToday: "Not updated today",
     na: "N/A",
