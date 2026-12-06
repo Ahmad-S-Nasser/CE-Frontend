@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SideNav from "@/components/admin/SideNav";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -64,18 +64,11 @@ async function Shell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen">
       <aside className="w-64 shrink-0 bg-brand-900 p-4 text-on-dark">
         <div className="mb-6"><div className="text-lg font-bold">أسمنت مصر</div><div className="text-xs text-brand-300">لوحة التحكم</div></div>
-        <nav aria-label="القائمة" className="grid gap-4">
-          {NAV.map((g, i) => {
-            const items = g.items.filter((it) => can(me, it.perm)); // what a role can't do is absent, not disabled
-            if (!items.length) return null;
-            return (
-              <div key={i}>
-                {g.title && <div className="mb-1 px-3 text-xs text-brand-300">{g.title}</div>}
-                {items.map((it) => <Link key={it.href} href={it.href} className="block rounded-sm px-3 py-2 text-sm hover:bg-brand-700">{it.label}</Link>)}
-              </div>
-            );
-          })}
-        </nav>
+        <SideNav
+          groups={NAV
+            .map((g) => ({ title: g.title, items: g.items.filter((it) => can(me, it.perm)).map(({ href, label }) => ({ href, label })) })) // what a role can't do is absent, not disabled
+            .filter((g) => g.items.length)}
+        />
       </aside>
       <div className="min-w-0 flex-1">
         <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-3">
