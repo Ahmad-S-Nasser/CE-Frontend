@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
       permanent: true,
     }));
   },
+  // Admin-uploaded images live on the API; the site serves them from its own origin.
+  async rewrites() {
+    return [{ source: "/uploads/:file", destination: `${process.env.CE_API_URL ?? "http://localhost:6016"}/uploads/:file` }];
+  },
   turbopack: {
     rules: {
       "*.css": {

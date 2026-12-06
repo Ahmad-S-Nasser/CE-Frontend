@@ -18,7 +18,19 @@ const NAV: { title?: string; items: Item[] }[] = [
       { href: "/admin/sources", label: "المصادر", perm: "sources" },
     ],
   },
-  { title: "الموقع", items: [{ href: "/admin/slides", label: "شرائح الصفحة الرئيسية", perm: "slides" }] },
+  {
+    title: "المحتوى",
+    items: [
+      { href: "/admin/news", label: "الأخبار", perm: "news" },
+      { href: "/admin/news-categories", label: "أقسام الأخبار", perm: "newsCategories" },
+      { href: "/admin/producers", label: "المنتجون", perm: "producers" },
+      { href: "/admin/partners", label: "شركاء الصناعة", perm: "partners" },
+      { href: "/admin/jobs", label: "الوظائف", perm: "jobs" },
+      { href: "/admin/ads", label: "الإعلانات", perm: "ads" },
+      { href: "/admin/slides", label: "شرائح الصفحة الرئيسية", perm: "slides" },
+      { href: "/admin/pages", label: "الصفحات الثابتة", perm: "pages" },
+    ],
+  },
   {
     title: "المستخدمون والصلاحيات",
     items: [

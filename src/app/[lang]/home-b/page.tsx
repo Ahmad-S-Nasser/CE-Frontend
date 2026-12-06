@@ -121,7 +121,7 @@ export default async function HomeB({ params }: PageProps<"/[lang]/home-b">) {
             {[...logos, ...logos].map((p, k) => (
               <Link key={k} href={`/${lang}/producers/${p.slug}`} aria-hidden={k >= logos.length} tabIndex={k >= logos.length ? -1 : undefined} className="group mx-3 block w-[250px] flex-none">
                 <div className="aspect-video overflow-hidden rounded-(--radius-btn) border border-border bg-surface">
-                  <Image src={p.logoUrl!} alt={k < logos.length ? p.name : ""} width={250} height={140} className="size-full object-cover opacity-85 grayscale contrast-105 transition group-hover:opacity-100 group-hover:grayscale-0" />
+                  <Image unoptimized src={p.logoUrl!} alt={k < logos.length ? p.name : ""} width={250} height={140} className="size-full object-cover opacity-85 grayscale contrast-105 transition group-hover:opacity-100 group-hover:grayscale-0" />
                 </div>
               </Link>))}
           </div></div>

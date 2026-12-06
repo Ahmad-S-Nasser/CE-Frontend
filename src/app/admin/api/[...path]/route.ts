@@ -9,10 +9,14 @@ async function forward(req: Request, ctx: RouteContext<"/admin/api/[...path]">) 
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return Response.json({ error: "unauthorized" }, { status: 401 });
   const url = new URL(req.url);
-  const body = req.method === "GET" || req.method === "DELETE" ? undefined : await req.text();
+  const type = req.headers.get("content-type") ?? "";
+  const multipart = type.startsWith("multipart/form-data");
+  // uploads are binary: forward bytes untouched with the original boundary; everything else is JSON text
+  const body = req.method === "GET" || req.method === "DELETE" ? undefined : multipart ? await req.arrayBuffer() : await req.text();
+  if (multipart && (body as ArrayBuffer).byteLength > 6 * 1024 * 1024) return Response.json({ error: "file_size" }, { status: 413 });
   const r = await fetch(`${API}/api/admin/${path.map(encodeURIComponent).join("/")}${url.search}`, {
     method: req.method, body, cache: "no-store",
-    headers: { authorization: `Bearer ${token}`, ...(body ? { "content-type": "application/json" } : {}) },
+    headers: { authorization: `Bearer ${token}`, ...(body !== undefined ? { "content-type": multipart ? type : "application/json" } : {}) },
   });
   return new Response(await r.text(), { status: r.status, headers: { "content-type": r.headers.get("content-type") ?? "application/json" } });
 }

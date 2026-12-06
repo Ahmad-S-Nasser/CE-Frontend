@@ -67,7 +67,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             {producers.filter((p) => p.logoUrl).slice(0, 5).map((p) => (
               <li key={p.slug}>
                 <Link href={`/${lang}/producers/${p.slug}`} className="block overflow-hidden rounded-md border border-border shadow-card hover:border-brand-500">
-                  <div className="aspect-video"><Image src={p.logoUrl!} alt={p.name} width={320} height={180} className="size-full object-cover" /></div>
+                  <div className="aspect-video"><Image unoptimized src={p.logoUrl!} alt={p.name} width={320} height={180} className="size-full object-cover" /></div>
                   <div className="grid gap-1 p-3"><b>{p.name}</b><span className="text-sm text-brand-700">{x.producerPrices}</span></div>
                 </Link>
               </li>

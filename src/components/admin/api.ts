@@ -19,6 +19,8 @@ export const ERR: Record<string, string> = {
   stopped: "هذا الاسم التجاري متوقف", forbidden: "ليس لديك صلاحية لهذا الإجراء", name_required: "الاسم بالعربية والإنجليزية مطلوب", city_required: "أضف مدينة واحدة على الأقل",
   product_invalid: "منتج غير صالح", producer_invalid: "شركة غير صالحة", empty: "لا توجد صفوف", bad_range: "نطاق غير صالح", role_in_use: "الدور مستخدم", weak_password: "كلمة المرور 10 أحرف على الأقل",
   email_taken: "البريد مستخدم", invalid: "بيانات غير صالحة", title_required: "العنوان مطلوب بالعربية والإنجليزية", href_invalid: "الرابط يجب أن يبدأ بـ /", system_role: "دور نظام لا يمكن تعديله",
+  required: "حقل مطلوب غير مكتمل", too_long: "نص أطول من المسموح", bad_url: "رابط غير صالح (يجب أن يبدأ بـ / أو https://)", placement: "موضع غير صالح",
+  file_size: "الحجم الأقصى 5 ميجابايت", file_type: "صيغة غير مدعومة (JPG أو PNG أو WebP)",
   cannot_deactivate_self: "لا يمكنك إيقاف حسابك", role_invalid: "دور غير صالح",
 };
 export const msg = (e?: string) => (e && ERR[e]) || "تعذّر تنفيذ الطلب";
