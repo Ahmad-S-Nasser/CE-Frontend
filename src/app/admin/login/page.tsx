@@ -2,24 +2,26 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { API } from "@/lib/api";
+import { headers } from "next/headers";
 import { COOKIE } from "@/lib/admin";
+import { clientIp } from "@/lib/clientIp";
 
 async function login(form: FormData) {
   "use server";
   const r = await fetch(`${API}/api/admin/auth/login`, {
-    method: "POST", headers: { "content-type": "application/json" }, cache: "no-store",
+    method: "POST", headers: { "content-type": "application/json", ...clientIp(await headers()) }, cache: "no-store",
     body: JSON.stringify({ email: String(form.get("email") ?? ""), password: String(form.get("password") ?? "") }),
   });
   if (!r.ok) redirect(`/admin/login?error=${r.status === 429 ? "rate" : "bad"}`);
   const { token } = (await r.json()) as { token: string };
-  (await cookies()).set(COOKIE, token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/admin", maxAge: 8 * 3600 });
+  (await cookies()).set(COOKIE, token, { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/admin", maxAge: 4 * 3600 });
   redirect("/admin");
 }
 
 async function Error_({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
   if (!error) return null;
-  return <p role="alert" className="rounded-sm bg-danger-tint p-3 text-sm text-danger">{error === "rate" ? "محاولات كثيرة. حاول لاحقًا." : "البريد الإلكتروني أو كلمة المرور غير صحيحة."}</p>;
+  return <p role="alert" className="rounded-sm bg-danger-tint p-3 text-sm text-danger">{error === "rate" ? "محاولات كثيرة. حاول لاحقًا." : "البريد الإلكتروني أو كلمة المرور غير صحيحة. بعد 5 محاولات خاطئة يُقفل الحساب 15 دقيقة."}</p>;
 }
 
 export default function LoginPage(props: { searchParams: Promise<{ error?: string }> }) {

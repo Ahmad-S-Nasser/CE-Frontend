@@ -28,7 +28,7 @@ export default function RegisterForm({ lang }: { lang: Lang }) {
       <label className="grid gap-1 text-sm font-semibold">{b.email} *<input name="email" type="email" required autoComplete="email" dir="ltr" className={input} /></label>
       <label className="grid gap-1 text-sm font-semibold">{b.phone}<input name="phone" type="tel" maxLength={30} autoComplete="tel" dir="ltr" className={input} /></label>
       <label className="grid gap-1 text-sm font-semibold">{b.company}<input name="company" maxLength={160} autoComplete="organization" className={input} /></label>
-      <label className="grid gap-1 text-sm font-semibold">{x.pwHint} *<input name="password" type="password" required minLength={10} autoComplete="new-password" dir="ltr" className={input} /></label>
+      <label className="grid gap-1 text-sm font-semibold">{x.pwHint} *<input name="password" type="password" required minLength={12} autoComplete="new-password" dir="ltr" className={input} /></label>
       <div aria-hidden className="absolute -start-[9999px]"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {err && <p role="alert" className="rounded-sm bg-danger-tint p-2 text-sm text-danger">{err}</p>}
       <button disabled={busy} className="min-h-11 rounded-md bg-cta font-semibold text-ink hover:bg-cta-hover disabled:opacity-60">{x.createAccount}</button>

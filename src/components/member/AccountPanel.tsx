@@ -37,7 +37,7 @@ export default function AccountPanel({ lang, me, plans }: { lang: Lang; me: Memb
         <form onSubmit={savePw} className="grid gap-3 rounded-md bg-surface p-5 shadow-card">
           <h2 className="text-xl font-bold">{x.password}</h2>
           <label className="grid gap-1 text-sm font-semibold">{x.curPw}<input type="password" required autoComplete="current-password" dir="ltr" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} className={input} /></label>
-          <label className="grid gap-1 text-sm font-semibold">{x.newPw}<input type="password" required minLength={10} autoComplete="new-password" dir="ltr" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} className={input} /></label>
+          <label className="grid gap-1 text-sm font-semibold">{x.newPw}<input type="password" required minLength={12} autoComplete="new-password" dir="ltr" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} className={input} /></label>
           <div className="flex items-center gap-3"><button className="min-h-11 rounded-md bg-brand-700 px-6 font-semibold text-on-dark">{x.saveBtn}</button>{pwMsg && <span role={pwMsg.ok ? "status" : "alert"} className={`text-sm ${pwMsg.ok ? "text-success" : "text-danger"}`}>{pwMsg.t}</span>}</div>
         </form>
         <section className="grid gap-3 rounded-md bg-brand-50 p-5">

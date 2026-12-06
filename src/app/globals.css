@@ -52,3 +52,19 @@ h1,h2,h3 { line-height: 1.45; }
 .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Rich text (admin-written HTML): used by the editor and by RichText on the public pages */
+.rich > * + * { margin-top: 1rem; }
+.rich h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.4; margin-top: 1.75rem; }
+.rich h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.4; margin-top: 1.5rem; }
+.rich h4 { font-size: 1.1rem; font-weight: 700; margin-top: 1.25rem; }
+.rich ul, .rich ol { padding-inline-start: 1.5rem; }
+.rich ul { list-style: disc; }
+.rich ol { list-style: decimal; }
+.rich li + li { margin-top: 0.25rem; }
+.rich a { color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 3px; }
+.rich blockquote { border-inline-start: 4px solid var(--color-brand-300); padding-inline-start: 1rem; color: var(--color-ink-muted); }
+.rich img { max-width: 100%; height: auto; border-radius: 12px; }
+.rich hr { border: 0; border-top: 1px solid var(--color-border); }
+.rich table { width: 100%; border-collapse: collapse; }
+.rich th, .rich td { border: 1px solid var(--color-border); padding: 0.5rem 0.75rem; text-align: start; }

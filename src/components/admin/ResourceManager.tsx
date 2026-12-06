@@ -3,8 +3,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { call, msg } from "./api";
 import Modal from "./Modal";
+import RichEditor from "./RichEditor";
 
-export type FieldType = "number" | "text" | "textarea" | "pair" | "pairArea" | "select" | "bool" | "image" | "datetime" | "url";
+export type FieldType = "number" | "text" | "textarea" | "pair" | "pairArea" | "pairRich" | "select" | "bool" | "image" | "datetime" | "url";
 export type Field = { name: string; label: string; type: FieldType; required?: boolean; options?: { value: string; label: string }[]; help?: string; ltr?: boolean };
 export type Column = { label: string; path: string; type?: "text" | "bool" | "date" | "image" | "map"; map?: Record<string, string>; strong?: boolean };
 type Doc = Record<string, unknown>;
@@ -47,6 +48,12 @@ function Input({ f, doc, set }: { f: Field; doc: Doc; set: (path: string, v: unk
   const req = f.required ? " *" : "";
   if (f.type === "bool") return <label className="flex gap-2 text-sm"><input type="checkbox" checked={!!v} onChange={(e) => set(f.name, e.target.checked)} />{f.label}</label>;
   if (f.type === "image") return <div className="grid gap-1"><div className="text-sm font-semibold">{f.label}{req}</div><ImageField value={s(v)} onChange={(u) => set(f.name, u)} label={f.label} /></div>;
+  if (f.type === "pairRich") return (
+    <div className="grid gap-4">
+      <div className="grid gap-1"><div className="text-sm font-semibold">{f.label} (عربي){req}</div><RichEditor dir="rtl" label={`${f.label} (عربي)`} value={s(get(doc, `${f.name}.ar`))} onChange={(h) => set(`${f.name}.ar`, h)} /></div>
+      <div className="grid gap-1"><div className="text-sm font-semibold">{f.label} (English){req}</div><RichEditor dir="ltr" label={`${f.label} (English)`} value={s(get(doc, `${f.name}.en`))} onChange={(h) => set(`${f.name}.en`, h)} /></div>
+    </div>
+  );
   if (f.type === "pair" || f.type === "pairArea") {
     const C = f.type === "pairArea" ? "textarea" : "input";
     const rows = f.type === "pairArea" ? 8 : undefined;

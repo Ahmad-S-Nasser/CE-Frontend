@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getArticle } from "@/lib/api";
 import { c } from "@/lib/copy";
 import { isLang } from "@/lib/i18n";
+import RichText from "@/components/RichText";
 
 export const instant = false;
 
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/news/[slug
   const { lang, slug } = await params;
   if (!isLang(lang)) return {};
   const a = await getArticle(lang, slug);
-  return a ? { title: a.title, alternates: { canonical: `/${lang}/news/${slug}`, languages: { ar: `/ar/news/${slug}`, en: `/en/news/${slug}` } } } : {};
+  return a ? { title: a.title, description: a.body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160) || undefined, alternates: { canonical: `/${lang}/news/${slug}`, languages: { ar: `/ar/news/${slug}`, en: `/en/news/${slug}` } } } : {};
 }
 
 export default async function ArticlePage({ params }: PageProps<"/[lang]/news/[slug]">) {
@@ -29,7 +30,7 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/news/[s
       <div className="num mt-1 text-sm text-ink-muted">{a.publishedAt.slice(0, 10)}</div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {a.image && <img src={a.image} alt="" className="mt-6 w-full rounded-md" />}
-      <div className="mt-6 whitespace-pre-line text-lg leading-8">{a.body}</div>
+      <RichText html={a.body} className="mt-6 text-lg leading-8" />
     </article>
   );
 }

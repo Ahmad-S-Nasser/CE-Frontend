@@ -1,4 +1,5 @@
 import { API } from "@/lib/api";
+import { clientIp } from "@/lib/clientIp";
 
 // Same-origin proxy for public forms so the browser never needs the API origin (no CORS) and the API can stay private.
 // kind: "quote" or "apply:<jobSlug>"
@@ -15,7 +16,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/forms/[kind]">)
   const body = await req.text();
   if (body.length > 20_000) return Response.json({ error: "too large" }, { status: 413 });
   try {
-    const r = await fetch(`${API}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body, cache: "no-store" });
+    const r = await fetch(`${API}${path}`, { method: "POST", headers: { "content-type": "application/json", ...clientIp(req.headers) }, body, cache: "no-store" });
     return new Response(await r.text(), { status: r.status, headers: { "content-type": "application/json" } });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 502 });

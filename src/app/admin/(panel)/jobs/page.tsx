@@ -13,7 +13,7 @@ export default async function JobsAdmin() {
     <div className="grid gap-8"><div className="grid gap-4"><h1 className="text-2xl font-bold">الوظائف</h1>
       <ResourceManager route="jobs" noun="وظيفة" items={items} canCreate={can(me, "jobs", "manage")} canEdit={can(me, "jobs", "manage")} canDelete={can(me, "jobs", "delete")}
         columns={[{ label: "المسمى", path: "title.ar", strong: true }, { label: "الموقع", path: "location" }, { label: "تاريخ النشر", path: "postedAt", type: "date" }, { label: "مفتوحة", path: "active", type: "bool" }]}
-        fields={[{ name: "title", label: "المسمى الوظيفي", type: "pair", required: true }, { name: "description", label: "الوصف", type: "pairArea" }, { name: "location", label: "الموقع", type: "text" }, { name: "active", label: "مفتوحة للتقديم", type: "bool" }]}
+        fields={[{ name: "title", label: "المسمى الوظيفي", type: "pair", required: true }, { name: "description", label: "الوصف", type: "pairRich" }, { name: "location", label: "الموقع", type: "text" }, { name: "active", label: "مفتوحة للتقديم", type: "bool" }]}
         blank={{ title: { ar: "", en: "" }, description: { ar: "", en: "" }, location: "", active: true }} /></div>
       {apps && <section className="grid gap-3"><h2 className="text-xl font-bold">طلبات التوظيف</h2>
         <div className="overflow-x-auto rounded-md bg-surface shadow-card"><table className="w-full text-sm">

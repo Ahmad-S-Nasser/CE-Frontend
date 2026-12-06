@@ -10,7 +10,7 @@ export default async function PagesAdmin() {
     <div className="grid gap-4"><h1 className="text-2xl font-bold">الصفحات الثابتة</h1>
       <ResourceManager route="pages" noun="صفحة" items={items} canCreate={false} canEdit={can(me, "pages", "manage")} canDelete={false}
         columns={[{ label: "العنوان", path: "title.ar", strong: true }, { label: "الرابط", path: "slug" }, { label: "منشورة", path: "published", type: "bool" }]}
-        fields={[{ name: "title", label: "العنوان", type: "pair", required: true }, { name: "body", label: "المحتوى", type: "pairArea" }, { name: "published", label: "منشورة", type: "bool" }]}
+        fields={[{ name: "title", label: "العنوان", type: "pair", required: true }, { name: "body", label: "المحتوى", type: "pairRich" }, { name: "published", label: "منشورة", type: "bool" }]}
         blank={{}} /></div>
   );
 }

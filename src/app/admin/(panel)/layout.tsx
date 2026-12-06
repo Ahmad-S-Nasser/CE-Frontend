@@ -2,6 +2,7 @@ import SideNav from "@/components/admin/SideNav";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { API } from "@/lib/api";
 import { adminGet, can, COOKIE, type Me } from "@/lib/admin";
 
 type Item = { href: string; label: string; perm: string };
@@ -54,7 +55,10 @@ const NAV: { title?: string; items: Item[] }[] = [
 
 async function logout() {
   "use server";
-  (await cookies()).delete({ name: COOKIE, path: "/admin" });
+  const jar = await cookies();
+  const t = jar.get(COOKIE)?.value; // revoke the session on the server, not only in this browser
+  if (t) await fetch(`${API}/api/admin/auth/logout`, { method: "POST", cache: "no-store", headers: { authorization: `Bearer ${t}` } }).catch(() => null);
+  jar.delete({ name: COOKIE, path: "/admin" });
   redirect("/admin/login");
 }
 

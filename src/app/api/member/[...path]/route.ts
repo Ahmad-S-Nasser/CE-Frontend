@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { API } from "@/lib/api";
+import { clientIp } from "@/lib/clientIp";
 import { MEMBER_COOKIE } from "@/lib/member";
 
 // Browser -> Next -> API. The member token lives in an httpOnly cookie; the API enforces login + subscription on every call.
@@ -9,7 +10,11 @@ async function forward(req: Request, ctx: RouteContext<"/api/member/[...path]">)
   const joined = path.join("/");
   if (req.method !== "GET" && req.headers.get("x-requested-with") !== "ce-member") return Response.json({ error: "csrf" }, { status: 403 });
 
-  if (joined === "logout" && req.method === "POST") { jar.delete({ name: MEMBER_COOKIE, path: "/" }); return Response.json({ ok: true }); }
+  if (joined === "logout" && req.method === "POST") {
+    const t = jar.get(MEMBER_COOKIE)?.value; // sign out on the server too: the token stops working on every device
+    if (t) await fetch(`${API}/api/member/logout`, { method: "POST", cache: "no-store", headers: { ...clientIp(req.headers), authorization: `Bearer ${t}` } }).catch(() => null);
+    jar.delete({ name: MEMBER_COOKIE, path: "/" }); return Response.json({ ok: true });
+  }
 
   const token = jar.get(MEMBER_COOKIE)?.value;
   const entry = joined === "login" || joined === "register";
@@ -21,7 +26,7 @@ async function forward(req: Request, ctx: RouteContext<"/api/member/[...path]">)
   try {
     r = await fetch(`${API}/api/member/${path.map(encodeURIComponent).join("/")}${url.search}`, {
       method: req.method, body, cache: "no-store",
-      headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body !== undefined ? { "content-type": "application/json" } : {}) },
+      headers: { ...clientIp(req.headers), ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body !== undefined ? { "content-type": "application/json" } : {}) },
     });
   } catch { return Response.json({ error: "unavailable" }, { status: 502 }); }
 
@@ -29,6 +34,11 @@ async function forward(req: Request, ctx: RouteContext<"/api/member/[...path]">)
     const j = (await r.json().catch(() => ({}))) as { token?: string; error?: string };
     if (!r.ok || !j.token) return Response.json({ error: j.error ?? "invalid_credentials" }, { status: r.status === 429 ? 429 : r.status === 400 ? 400 : 401 });
     jar.set(MEMBER_COOKIE, j.token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 7 * 24 * 3600 });
+    return Response.json({ ok: true });
+  }
+  if (joined === "password" && req.method === "POST" && r.ok) { // other devices were signed out; keep this one with the fresh token
+    const j = (await r.json().catch(() => ({}))) as { token?: string };
+    if (j.token) jar.set(MEMBER_COOKIE, j.token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 7 * 24 * 3600 });
     return Response.json({ ok: true });
   }
   const ct = r.headers.get("content-type") ?? "application/json";

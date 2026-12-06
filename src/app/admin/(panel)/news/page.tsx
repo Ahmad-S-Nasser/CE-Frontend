@@ -15,7 +15,7 @@ export default async function NewsAdmin() {
         fields={[
           { name: "title", label: "العنوان", type: "pair", required: true },
           { name: "categoryId", label: "القسم", type: "select", required: true, options: cats.map((c) => ({ value: c.id, label: c.name.ar })) },
-          { name: "body", label: "النص", type: "pairArea" },
+          { name: "body", label: "النص", type: "pairRich" },
           { name: "image", label: "الصورة", type: "image" },
           { name: "publishedAt", label: "تاريخ النشر (يمكن جدولته مستقبلًا)", type: "datetime" },
           { name: "published", label: "منشور", type: "bool" },

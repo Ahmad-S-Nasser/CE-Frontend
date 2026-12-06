@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPage } from "@/lib/api";
 import { isLang } from "@/lib/i18n";
+import RichText from "@/components/RichText";
 
 // CMS-managed static pages (about, vision, disclaimer). Anything else under /[lang]/x is a 404.
 const SLUGS = ["about", "vision", "disclaimer"];
@@ -25,7 +26,7 @@ export default async function StaticPage({ params }: PageProps<"/[lang]/[page]">
   return (
     <article className="mx-auto max-w-3xl px-6 py-10">
       <h1 className="text-4xl font-bold">{p.title}</h1>
-      <div className="mt-6 whitespace-pre-line text-lg leading-8">{p.body}</div>
+      <RichText html={p.body} className="mt-6 text-lg leading-8" />
     </article>
   );
 }

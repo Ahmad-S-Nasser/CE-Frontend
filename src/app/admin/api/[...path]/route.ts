@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { API } from "@/lib/api";
 import { COOKIE } from "@/lib/admin";
+import { clientIp } from "@/lib/clientIp";
 
 // Browser -> Next -> API. The token stays in an httpOnly cookie; the API still enforces every permission.
 async function forward(req: Request, ctx: RouteContext<"/admin/api/[...path]">) {
@@ -16,7 +17,7 @@ async function forward(req: Request, ctx: RouteContext<"/admin/api/[...path]">) 
   if (multipart && (body as ArrayBuffer).byteLength > 6 * 1024 * 1024) return Response.json({ error: "file_size" }, { status: 413 });
   const r = await fetch(`${API}/api/admin/${path.map(encodeURIComponent).join("/")}${url.search}`, {
     method: req.method, body, cache: "no-store",
-    headers: { authorization: `Bearer ${token}`, ...(body !== undefined ? { "content-type": multipart ? type : "application/json" } : {}) },
+    headers: { ...clientIp(req.headers), authorization: `Bearer ${token}`, ...(body !== undefined ? { "content-type": multipart ? type : "application/json" } : {}) },
   });
   const ct = r.headers.get("content-type") ?? "application/json";
   const headers: Record<string, string> = { "content-type": ct };

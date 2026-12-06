@@ -27,7 +27,7 @@ export default function MembersManager({ members, plans, today, canManage, canSu
     if (!edit) return; setErr("");
     const body = { email: edit.email, name: edit.name, phone: edit.phone, company: edit.company, notes: edit.notes, password: edit.password || null };
     const r = edit.id ? await call("PUT", `/members/${edit.id}`, body) : await call<{ password?: string }>("POST", "/members", body);
-    if (!r.ok) return setErr(r.data.error === "email_taken" ? "البريد مستخدم لعضو آخر" : r.data.error === "weak_password" ? "كلمة المرور 10 أحرف على الأقل" : msg(r.data.error));
+    if (!r.ok) return setErr(r.data.error === "email_taken" ? "البريد مستخدم لعضو آخر" : r.data.error === "weak_password" ? "كلمة المرور 12 حرفًا على الأقل ولا تكون سهلة التخمين" : msg(r.data.error));
     const pw = (r.data as { password?: string }).password;
     if (pw) setSecret({ who: edit.email, password: pw });
     setEdit(null); router.refresh();

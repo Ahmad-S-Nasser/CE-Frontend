@@ -4,6 +4,7 @@ import LeadForm from "@/components/LeadForm";
 import { getJobs } from "@/lib/api";
 import { c } from "@/lib/copy";
 import { isLang } from "@/lib/i18n";
+import RichText from "@/components/RichText";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/jobs">): Promise<Metadata> {
   const { lang } = await params;
@@ -25,7 +26,7 @@ export default async function JobsPage({ params }: PageProps<"/[lang]/jobs">) {
           <li key={j.slug} className="rounded-md border border-border p-6 shadow-card">
             <h2 className="text-2xl font-semibold">{j.title}</h2>
             <p className="mt-1 text-sm text-ink-muted">{j.location} · <span className="num">{j.postedAt.slice(0, 10)}</span></p>
-            <p className="mt-3 whitespace-pre-line">{j.description}</p>
+            <RichText html={j.description} className="mt-3 text-base leading-7" />
             <details className="mt-4">
               <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-md bg-cta px-5 font-semibold text-ink hover:bg-cta-hover">{x.apply}</summary>
               <div className="mt-4 max-w-xl">
