@@ -85,11 +85,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <p className="mb-5 text-ink-muted">{x.storeSub}</p>
           <ul className="grid grid-cols-2 gap-5 lg:grid-cols-4">
             {STORE.map(([f, ar, en]) => (
-              <li key={f} className="overflow-hidden rounded-md border border-border bg-surface shadow-card">
+              <li key={f} className="flex flex-col overflow-hidden rounded-md border border-border bg-surface shadow-card">
                 <Image src={`/assets/store/${f}.jpg`} alt={lang === "ar" ? ar : en} width={320} height={288} className="aspect-[1/.9] w-full object-cover" />
-                <div className="grid gap-3 p-4">
+                <div className="flex flex-1 flex-col gap-3 p-4">
                   <b className="text-lg">{lang === "ar" ? ar : en}</b>
-                  <Link href={`/${lang}/quote`} className="inline-flex min-h-11 items-center justify-center rounded-md bg-cta font-semibold text-ink hover:bg-cta-hover">{d.requestDeal}</Link>
+                  <Link href={`/${lang}/quote`} className="mt-auto inline-flex min-h-11 items-center justify-center rounded-md bg-cta font-semibold text-ink hover:bg-cta-hover">{d.requestDeal}</Link>
                 </div>
               </li>
             ))}

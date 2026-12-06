@@ -135,11 +135,11 @@ export default async function HomeB({ params }: PageProps<"/[lang]/home-b">) {
         </div>
         <ul className="grid grid-cols-2 gap-5 lg:grid-cols-4">
           {STORE.map(([f, ar, en]) => (
-            <li key={f}><article className="overflow-hidden rounded-(--radius-btn) border border-border bg-surface">
+            <li key={f} className="flex"><article className="flex w-full flex-col overflow-hidden rounded-(--radius-btn) border border-border bg-surface">
               <Image src={`/assets/store/${f}.jpg`} alt={lang === "ar" ? ar : en} width={320} height={288} className="aspect-[1/.9] w-full bg-neutral-100 object-cover" />
-              <div className="grid gap-3 px-5 pt-4 pb-5">
+              <div className="flex flex-1 flex-col gap-3 px-5 pt-4 pb-5">
                 <div><div className="text-xs text-ink-muted">{x.product}</div><div className="text-xl leading-[30px] font-semibold">{lang === "ar" ? ar : en}</div></div>
-                <Link href={`/${lang}/quote`} className="inline-flex min-h-11 items-center justify-center rounded-(--radius-btn) bg-cta font-semibold text-ink hover:bg-cta-hover">{x.requestDeal}</Link>
+                <Link href={`/${lang}/quote`} className="mt-auto inline-flex min-h-11 items-center justify-center rounded-(--radius-btn) bg-cta font-semibold text-ink hover:bg-cta-hover">{x.requestDeal}</Link>
               </div>
             </article></li>))}
         </ul>
