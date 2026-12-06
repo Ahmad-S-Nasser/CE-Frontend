@@ -8,4 +8,4 @@ export function proxy(req: NextRequest) {
   return NextResponse.redirect(req.nextUrl, 308);
 }
 
-export const config = { matcher: ["/((?!_next|api|assets|.*\\..*).*)"] };
+export const config = { matcher: ["/((?!_next|api|admin|assets|.*\\..*).*)"] };

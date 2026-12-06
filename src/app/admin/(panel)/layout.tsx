@@ -1,0 +1,70 @@
+import Link from "next/link";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { adminGet, can, COOKIE, type Me } from "@/lib/admin";
+
+type Item = { href: string; label: string; perm: string };
+const NAV: { title?: string; items: Item[] }[] = [
+  { items: [{ href: "/admin", label: "لوحة التحكم الرئيسية", perm: "dashboardStats" }, { href: "/admin/deals", label: "الصفقات", perm: "deals" }] },
+  {
+    title: "المنتجات والأسعار",
+    items: [
+      { href: "/admin/prices", label: "الأسعار", perm: "prices" },
+      { href: "/admin/prices/bulk", label: "تسعير جماعي", perm: "bulkPricing" },
+      { href: "/admin/products", label: "المنتجات", perm: "products" },
+      { href: "/admin/cities", label: "المدن", perm: "cities" },
+      { href: "/admin/areas", label: "المناطق الإدارية", perm: "areas" },
+      { href: "/admin/sources", label: "المصادر", perm: "sources" },
+    ],
+  },
+  { title: "الموقع", items: [{ href: "/admin/slides", label: "شرائح الصفحة الرئيسية", perm: "slides" }] },
+  {
+    title: "المستخدمون والصلاحيات",
+    items: [
+      { href: "/admin/users", label: "مستخدمو لوحة التحكم", perm: "dashUsers" },
+      { href: "/admin/roles", label: "الأدوار والصلاحيات", perm: "roles" },
+      { href: "/admin/audit", label: "سجل النشاط", perm: "audit" },
+    ],
+  },
+];
+
+async function logout() {
+  "use server";
+  (await cookies()).delete({ name: COOKIE, path: "/admin" });
+  redirect("/admin/login");
+}
+
+async function Shell({ children }: { children: React.ReactNode }) {
+  const me = await adminGet<Me>("/me");
+  return (
+    <div className="flex min-h-screen">
+      <aside className="w-64 shrink-0 bg-brand-900 p-4 text-on-dark">
+        <div className="mb-6"><div className="text-lg font-bold">أسمنت مصر</div><div className="text-xs text-brand-300">لوحة التحكم</div></div>
+        <nav aria-label="القائمة" className="grid gap-4">
+          {NAV.map((g, i) => {
+            const items = g.items.filter((it) => can(me, it.perm)); // what a role can't do is absent, not disabled
+            if (!items.length) return null;
+            return (
+              <div key={i}>
+                {g.title && <div className="mb-1 px-3 text-xs text-brand-300">{g.title}</div>}
+                {items.map((it) => <Link key={it.href} href={it.href} className="block rounded-sm px-3 py-2 text-sm hover:bg-brand-700">{it.label}</Link>)}
+              </div>
+            );
+          })}
+        </nav>
+      </aside>
+      <div className="min-w-0 flex-1">
+        <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-3">
+          <span className="text-sm text-ink-muted">{me.role}</span>
+          <form action={logout} className="flex items-center gap-3"><span className="text-sm font-semibold">{me.name}</span><button className="rounded-sm border border-border-strong px-3 py-1 text-sm hover:bg-neutral-100">خروج</button></form>
+        </header>
+        <main className="p-6">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+export default function PanelLayout({ children }: { children: React.ReactNode }) {
+  return <Suspense fallback={<div className="p-10 text-ink-muted">جارٍ التحميل…</div>}><Shell>{children}</Shell></Suspense>;
+}
