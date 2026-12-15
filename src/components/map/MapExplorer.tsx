@@ -61,6 +61,7 @@ export default function MapExplorer({ base, lang }: { base: string; lang: Lang }
     const src = gov ? region.data?.producers : ov.data?.producers; const f = q.trim().toLowerCase();
     return (src ?? []).filter((p) => !f || p.name.toLowerCase().includes(f));
   }, [gov, region.data, ov.data, q]);
+  const mapNodes = useMemo(() => (gov ? (region.data?.producers.map((p) => ({ id: p.id, name: p.name, logo: p.logo })) ?? ov.data?.governorates.find((g) => g.id === gov)?.list ?? []) : []), [gov, region.data, ov.data]);
   const govName = ov.data?.governorates.find((g) => g.id === gov)?.name;
   const areaName = region.data?.areas.find((a) => a.id === area)?.name;
   const sel = "min-h-11 w-full rounded-sm border-2 border-border-strong bg-surface px-2 text-sm";
@@ -83,7 +84,7 @@ export default function MapExplorer({ base, lang }: { base: string; lang: Lang }
       </div>
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <EgyptMap data={ov.data?.governorates ?? []} selected={gov} metric={metric} onSelect={pickGov} t={t} />
+        <EgyptMap data={ov.data?.governorates ?? []} selected={gov} metric={metric} onSelect={pickGov} nodes={mapNodes} activeProducer={producer} onPickProducer={setProducer} t={t} />
 
         <section aria-live="polite" className="grid min-w-0 gap-3 rounded-md bg-surface p-4 shadow-card">
           {/* ---- breadcrumb ---- */}

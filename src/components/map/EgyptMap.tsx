@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import geo from "@/data/egypt-map.json";
 import type { MapCopy } from "@/lib/copyMap";
 
-export type GovSummary = { id: string; iso: string | null; name: string; producers: number; brands: number; priced: number; avg: number | null };
+export type NodeProducer = { id: string; name: string; logo: string | null };
+export type GovSummary = { id: string; iso: string | null; name: string; producers: number; brands: number; priced: number; avg: number | null; list?: NodeProducer[] };
 type Box = { x: number; y: number; w: number; h: number };
 type Region = { d: string; cx: number; cy: number; bbox: number[] };
 const regions = geo.regions as Record<string, Region>;
@@ -20,7 +21,7 @@ function around(iso: string): Box {
 }
 
 /** Interactive map of Egypt's governorates. Every governorate is a keyboard-focusable button; colours come from the chosen metric. */
-export default function EgyptMap({ data, selected, metric, onSelect, t }: { data: GovSummary[]; selected: string | null; metric: "producers" | "price"; onSelect: (id: string | null) => void; t: MapCopy }) {
+export default function EgyptMap({ data, selected, metric, onSelect, nodes, activeProducer, onPickProducer, t }: { data: GovSummary[]; selected: string | null; metric: "producers" | "price"; onSelect: (id: string | null) => void; nodes: NodeProducer[]; activeProducer: string | null; onPickProducer: (id: string) => void; t: MapCopy }) {
   const [box, setBox] = useState<Box>(FULL);
   const [tip, setTip] = useState<{ x: number; y: number; g: GovSummary } | null>(null);
   const svg = useRef<SVGSVGElement>(null), wrap = useRef<HTMLDivElement>(null), raf = useRef(0), drag = useRef<{ px: number; py: number; box: Box; moved: boolean } | null>(null);
@@ -71,7 +72,31 @@ export default function EgyptMap({ data, selected, metric, onSelect, t }: { data
             </path>
           );
         })}
-        {selIso && regions[selIso] && <text x={regions[selIso].cx} y={regions[selIso].cy} textAnchor="middle" fontSize={Math.max(6, box.w / 38)} className="pointer-events-none fill-on-dark font-bold" style={{ paintOrder: "stroke", stroke: "var(--color-brand-900)", strokeWidth: box.w / 220 }}>{byIso[selIso]?.name}</text>}
+
+        {/* producer nodes: clusters (count) on the whole-country view, logo chips once a governorate is selected */}
+        {!selIso && data.map((g) => { const r = g.iso ? regions[g.iso] : null; if (!r || !g.producers) return null; const rad = box.w / 62;
+          return (
+            <g key={g.id} role="button" tabIndex={0} aria-label={`${g.name} — ${g.producers} ${t.producers}`} className="cursor-pointer outline-none [&:focus-visible>circle]:stroke-accent" onClick={() => { if (!drag.current?.moved) onSelect(g.id); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(g.id); } }}>
+              <circle cx={r.cx} cy={r.cy} r={rad} className="fill-surface stroke-brand-900" strokeWidth={rad / 8} />
+              <text x={r.cx} y={r.cy} dy="0.35em" textAnchor="middle" fontSize={rad * 1.15} className="pointer-events-none fill-brand-900 font-bold">{g.producers}</text>
+            </g>
+          ); })}
+        {selIso && regions[selIso] && (() => {
+          const r = regions[selIso], n = nodes.length; if (!n) return null;
+          const h = box.w / 13, w = h * 1.55, gap = h * 0.18, cols = Math.min(n, n > 9 ? 4 : n > 4 ? 3 : 2), rows = Math.ceil(n / cols);
+          const x0 = r.cx - (cols * w + (cols - 1) * gap) / 2, y0 = r.cy - (rows * h + (rows - 1) * gap) / 2 + h * 0.5;
+          return nodes.map((p, i) => {
+            const x = x0 + (i % cols) * (w + gap), y = y0 + Math.floor(i / cols) * (h + gap), on = p.id === activeProducer;
+            return (
+              <g key={p.id} role="button" tabIndex={0} aria-pressed={on} aria-label={p.name} className="cursor-pointer outline-none [&:focus-visible>rect]:stroke-accent" onClick={() => { if (!drag.current?.moved) onPickProducer(p.id); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPickProducer(p.id); } }}>
+                <title>{p.name}</title>
+                <rect x={x} y={y} width={w} height={h} rx={h / 6} className={on ? "fill-surface stroke-accent" : "fill-surface stroke-brand-900"} strokeWidth={on ? h / 10 : h / 22} />
+                {p.logo ? <image href={p.logo} x={x + h * 0.08} y={y + h * 0.08} width={w - h * 0.16} height={h * 0.84} preserveAspectRatio="xMidYMid meet" /> : <text x={x + w / 2} y={y + h / 2} dy="0.35em" textAnchor="middle" fontSize={h * 0.5} className="fill-brand-700 font-bold">{p.name.slice(0, 1)}</text>}
+              </g>
+            );
+          });
+        })()}
+        {selIso && regions[selIso] && <text x={regions[selIso].cx} y={regions[selIso].cy - (Math.ceil(nodes.length / Math.min(Math.max(nodes.length, 1), nodes.length > 9 ? 4 : nodes.length > 4 ? 3 : 2)) * (box.w / 13 * 1.18)) / 2 + box.w / 13 * 0.5 - box.w / 40} textAnchor="middle" fontSize={Math.max(6, box.w / 38)} className="pointer-events-none fill-on-dark font-bold" style={{ paintOrder: "stroke", stroke: "var(--color-brand-900)", strokeWidth: box.w / 220 }}>{byIso[selIso]?.name}</text>}
       </svg>
 
       {tip && <div role="presentation" className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[130%] whitespace-nowrap rounded-sm bg-brand-900 px-3 py-1.5 text-sm text-on-dark shadow-pop" style={{ left: tip.x, top: tip.y }}><b>{tip.g.name}</b> · <span className="num">{tip.g.producers}</span> {t.producers}{tip.g.avg ? <> · <span className="num">{tip.g.avg.toLocaleString("en-US")}</span></> : null}</div>}
