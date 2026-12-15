@@ -42,7 +42,7 @@ const NAV: { title?: string; items: Item[] }[] = [
       { href: "/admin/plans", label: "خطط الاشتراك", perm: "plans" },
     ],
   },
-  { items: [{ href: "/admin/reports", label: "التقارير", perm: "reports" }, { href: "/admin/analytics", label: "التحليلات", perm: "analytics" }] },
+  { items: [{ href: "/admin/reports", label: "التقارير", perm: "reports" }, { href: "/admin/analytics", label: "التحليلات", perm: "analytics" }, { href: "/admin/map", label: "خريطة المصنعين", perm: "map" }] },
   {
     title: "المستخدمون والصلاحيات",
     items: [
