@@ -41,7 +41,8 @@ export const getBoard = (lang: Lang) => get<Board>(`/board?lang=${lang}`, { upda
 export const getGovernorates = (lang: Lang) => get<Named[]>(`/governorates?lang=${lang}`, []);
 export const getProducts = (lang: Lang) => get<Named[]>(`/products?lang=${lang}`, []);
 export const getProducers = (lang: Lang) => get<Named[]>(`/producers?lang=${lang}`, []);
-export const getProducer = (lang: Lang, slug: string) => getOrNull<Named>(`/producers/${slug}?lang=${lang}`);
+export type ProducerProfile = Named & { about: string; products: { id: string; name: string; product: string; grade?: string | null; strength?: number | null }[]; governorates: { slug: string; name: string }[] };
+export const getProducer = (lang: Lang, slug: string) => getOrNull<ProducerProfile>(`/producers/${slug}?lang=${lang}`);
 export const getProduct = (lang: Lang, slug: string) => getOrNull<Named>(`/products/${slug}?lang=${lang}`);
 export const getSlides = (lang: Lang) => get<ApiSlide[]>(`/slides?lang=${lang}`, []);
 export const getAds = (placement = "home") => get<Ad[]>(`/ads?placement=${placement}`, []);

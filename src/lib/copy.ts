@@ -4,7 +4,7 @@ import type { Lang } from "./i18n";
 export const c = {
   ar: {
     news: "أهم الأخبار", allNews: "كل الأخبار", allCategories: "كل الأخبار", published: "تاريخ النشر", back: "رجوع",
-    producers: "المنتجين", producersSub: "شركات الأسمنت على المنصة", producerPrices: "أسعار الشركة اليوم", noPrices: "لا توجد أسعار منشورة لهذه الشركة اليوم.",
+    viewProfile: "عرض ملف الشركة", aboutCompany: "نبذة عن الشركة", companyProducts: "منتجات الشركة", availableIn: "تتوفر منتجاتها في", viewPrices: "عرض أسعار الشركة", noAbout: "لم تُضف نبذة عن الشركة بعد.", producers: "المنتجين", producersSub: "شركات الأسمنت على المنصة", producerPrices: "أسعار الشركة اليوم", noPrices: "لا توجد أسعار منشورة لهذه الشركة اليوم.",
     partners: "شركاء الصناعة", partnersSub: "وكلاء وموزعون شركاء الصناعة من وكلاء وموزعين.",
     jobs: "وظائف أسمنت مصر", noJobs: "لا توجد وظائف متاحة حاليًا.", apply: "التقديم", send: "إرسال",
     name: "الاسم", phone: "رقم الهاتف", email: "البريد الإلكتروني", company: "الشركة", message: "رسالة", notes: "ملاحظات",
@@ -23,7 +23,7 @@ export const c = {
   },
   en: {
     news: "Top news", allNews: "All news", allCategories: "All news", published: "Published", back: "Back",
-    producers: "Producers", producersSub: "Cement companies on the platform", producerPrices: "Company prices today", noPrices: "No published prices for this company today.",
+    viewProfile: "View company profile", aboutCompany: "About the company", companyProducts: "Company products", availableIn: "Products available in", viewPrices: "View company prices", noAbout: "No company profile has been added yet.", producers: "Producers", producersSub: "Cement companies on the platform", producerPrices: "Company prices today", noPrices: "No published prices for this company today.",
     partners: "Industry partners", partnersSub: "Agents and distributors partnering with the industry.",
     jobs: "Cement Egypt jobs", noJobs: "No open positions right now.", apply: "Apply", send: "Send",
     name: "Name", phone: "Phone", email: "Email", company: "Company", message: "Message", notes: "Notes",

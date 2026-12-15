@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProducers } from "@/lib/api";
 import { c } from "@/lib/copy";
-import { isLang, t } from "@/lib/i18n";
+import { isLang } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/producers">): Promise<Metadata> {
   const { lang } = await params;
@@ -28,7 +28,7 @@ export default async function ProducersPage({ params }: PageProps<"/[lang]/produ
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {p.logoUrl ? <img src={p.logoUrl} alt={p.name} className="size-full object-cover" /> : <span className="px-2 text-center text-sm text-ink-muted">{p.name}</span>}
               </div>
-              <div className="flex flex-1 flex-col gap-1 p-3"><b>{p.name}</b><span className="mt-auto text-sm text-brand-700">{t[lang].allPrices}</span></div>
+              <div className="flex flex-1 flex-col gap-1 p-3"><b>{p.name}</b><span className="mt-auto text-sm text-brand-700">{x.viewProfile} {lang === "ar" ? "←" : "→"}</span></div>
             </Link>
           </li>
         ))}
