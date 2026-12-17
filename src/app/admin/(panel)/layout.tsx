@@ -16,6 +16,7 @@ const NAV: { title?: string; items: Item[] }[] = [
       { href: "/admin/products", label: "المنتجات", perm: "products" },
       { href: "/admin/cities", label: "المدن", perm: "cities" },
       { href: "/admin/areas", label: "المناطق الإدارية", perm: "areas" },
+      { href: "/admin/company-products", label: "منتجات الشركات", perm: "availability" },
       { href: "/admin/availability", label: "أماكن التوفر", perm: "availability" },
       { href: "/admin/sources", label: "المصادر", perm: "sources" },
     ],
