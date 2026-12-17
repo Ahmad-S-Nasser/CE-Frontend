@@ -15,7 +15,7 @@ export default async function CompanyProductsAdmin() {
           {can(me, "producers") && <> بيانات الشركة وشعارها من <Link className="font-semibold text-brand-700 underline" href="/admin/producers">المنتجون</Link>.</>}
         </p>
       </div>
-      <CompanyProducts lookups={lookups} rights={{ add: can(me, "products", "manage"), remove: can(me, "products", "delete"), places: can(me, "availability", "manage"), stop: can(me, "stopReactivate", "manage") }} />
+      <CompanyProducts lookups={lookups} rights={{ add: can(me, "products", "manage"), remove: can(me, "products", "delete"), places: can(me, "availability", "manage"), stop: can(me, "stopReactivate", "manage"), areas: can(me, "areas", "manage") }} />
     </div>
   );
 }

@@ -6,7 +6,7 @@ import Modal from "./Modal";
 type L = { ar: string; en: string };
 export type Lookups = {
   governorates: { id: string; name: L }[];
-  areas: { id: string; governorateId: string; name: L }[];
+  areas: { id: string; governorateId: string; name: L; active: boolean }[];
   producers: { id: string; name: L; logoUrl?: string | null }[];
   products: { id: string; name: L }[];
 };
@@ -18,7 +18,7 @@ const input = "box-border min-h-11 w-full min-w-0 rounded-sm border-2 border-bor
 const small = "min-h-9 rounded-sm border border-border-strong px-3 text-sm font-semibold hover:bg-neutral-100";
 const key = (p: Place) => `${p.governorateId}|${p.areaId ?? ""}`;
 
-export default function CompanyProducts({ lookups, rights }: { lookups: Lookups; rights: { add: boolean; remove: boolean; places: boolean; stop: boolean } }) {
+export default function CompanyProducts({ lookups, rights }: { lookups: Lookups; rights: { add: boolean; remove: boolean; places: boolean; stop: boolean; areas: boolean } }) {
   const [producer, setProducer] = useState(lookups.producers[0]?.id ?? "");
   const [items, setItems] = useState<Item[] | null>(null);
   const [tick, setTick] = useState(0);
@@ -26,6 +26,8 @@ export default function CompanyProducts({ lookups, rights }: { lookups: Lookups;
   const [placing, setPlacing] = useState<Item | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [err, setErr] = useState("");
+  const [areas, setAreas] = useState(lookups.areas);
+  const [adding, setAdding] = useState<{ gov: string; ar: string; en: string } | null>(null);
 
   useEffect(() => {
     let dead = false;
@@ -59,6 +61,16 @@ export default function CompanyProducts({ lookups, rights }: { lookups: Lookups;
     if (!r.ok) return setErr(msg(r.data.error));
     setPlacing(null); reload();
   }
+  async function addArea() {
+    if (!adding) return;
+    const name = { ar: adding.ar.trim(), en: adding.en.trim() };
+    if (areas.some((a) => a.governorateId === adding.gov && a.name.ar.trim() === name.ar)) return setErr("هذه المنطقة مضافة بالفعل في المحافظة");
+    const r = await call<{ id: string }>("POST", "/areas", { name, governorateId: adding.gov });
+    if (!r.ok) return setErr(msg(r.data.error));
+    setAreas((l) => [...l, { id: r.data.id, governorateId: adding.gov, name, active: true }]);
+    flip(`${adding.gov}|${r.data.id}`); // a new area is added to sell in it, so it starts ticked
+    setAdding(null); setErr("");
+  }
   async function toggleActive(i: Item) {
     const r = await call("POST", `/tradeNames/${i.id}/${i.active ? "stop" : "reactivate"}`, i.active ? { cascade: false } : undefined);
     if (!r.ok) alert(msg(r.data.error)); else reload();
@@ -68,7 +80,7 @@ export default function CompanyProducts({ lookups, rights }: { lookups: Lookups;
     const r = await call("DELETE", `/trade-names/${i.id}`);
     if (!r.ok) alert(msg(r.data.error)); else reload();
   }
-  const openPlaces = (i: Item) => { setErr(""); setPlacing(i); setPicked(new Set(i.places.map(key))); };
+  const openPlaces = (i: Item) => { setErr(""); setAdding(null); setPlacing(i); setPicked(new Set(i.places.map(key))); };
   const flip = (k: string) => setPicked((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const locked = new Set((placing?.pricedPlaces ?? []).map(key));
 
@@ -129,16 +141,33 @@ export default function CompanyProducts({ lookups, rights }: { lookups: Lookups;
         </div>}
       </Modal>
 
-      <Modal open={!!placing} onClose={() => setPlacing(null)} title={`أماكن بيع ${placing?.name.ar ?? ""}`}>
+      <Modal wide open={!!placing} onClose={() => setPlacing(null)} title={`أماكن بيع ${placing?.name.ar ?? ""}`}>
         {placing && <div className="grid gap-3">
+          <p className="text-sm text-ink-muted">علّم المحافظة إذا كان المنتج يُباع فيها عمومًا، أو علّم مناطق إدارية بعينها فقط. كل علامة مستقلة عن الأخرى.</p>
           <div className="flex gap-2">
-            <button type="button" className={small} onClick={() => setPicked(new Set(lookups.governorates.map((g) => `${g.id}|`)))}>كل المحافظات</button>
+            <button type="button" className={small} onClick={() => setPicked((s) => new Set([...s, ...lookups.governorates.map((g) => `${g.id}|`)]))}>كل المحافظات</button>
             <button type="button" className={small} onClick={() => setPicked(new Set())}>إلغاء الكل</button>
           </div>
-          <div className="grid max-h-[50vh] grid-cols-2 gap-x-4 overflow-y-auto">
-            {lookups.governorates.flatMap((g) => [box({ governorateId: g.id, areaId: null }, g.name.ar), ...lookups.areas.filter((a) => a.governorateId === g.id).map((a) => box({ governorateId: g.id, areaId: a.id }, `${g.name.ar} — ${a.name.ar}`))])}
+          <div className="grid max-h-[50vh] items-start gap-3 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
+            {lookups.governorates.map((g) => {
+              const mine = areas.filter((a) => a.governorateId === g.id && (a.active || picked.has(`${g.id}|${a.id}`)));
+              return (
+                <div key={g.id} role="group" aria-label={g.name.ar} className="rounded-sm border border-border p-2">
+                  <div className="font-semibold">{box({ governorateId: g.id, areaId: null }, g.name.ar)}</div>
+                  {mine.length > 0 && <div className="ms-3 border-s-2 border-border ps-3">{mine.map((a) => box({ governorateId: g.id, areaId: a.id }, a.name.ar))}</div>}
+                  {rights.areas && (adding?.gov === g.id ? (
+                    <form className="mt-1 grid gap-2" onSubmit={(e) => { e.preventDefault(); void addArea(); }}>
+                      <input autoFocus className={input} aria-label="اسم المنطقة بالعربية" placeholder="اسم المنطقة بالعربية" value={adding.ar} onChange={(e) => setAdding({ ...adding, ar: e.target.value })} />
+                      <input className={input} dir="ltr" aria-label="Area name in English" placeholder="Area name in English" value={adding.en} onChange={(e) => setAdding({ ...adding, en: e.target.value })} />
+                      <div className="flex gap-2"><button type="submit" className={small}>إضافة</button><button type="button" className={small} onClick={() => { setAdding(null); setErr(""); }}>إلغاء</button></div>
+                      {err && <p role="alert" className="text-sm text-danger">{err}</p>}
+                    </form>
+                  ) : <button type="button" className="min-h-9 text-sm font-semibold text-brand-700 hover:underline" onClick={() => { setErr(""); setAdding({ gov: g.id, ar: "", en: "" }); }}>+ منطقة إدارية</button>)}
+                </div>
+              );
+            })}
           </div>
-          {err && <p role="alert" className="text-danger">{err}</p>}
+          {err && !adding && <p role="alert" className="text-danger">{err}</p>}
           <div className="flex gap-3"><button type="button" onClick={savePlaces} className="min-h-11 rounded-md bg-cta px-6 font-semibold text-ink">حفظ</button><button type="button" onClick={() => setPlacing(null)} className="min-h-11 rounded-md bg-neutral-100 px-6">إلغاء</button></div>
         </div>}
       </Modal>
